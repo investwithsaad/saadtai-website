@@ -147,6 +147,14 @@ export default async function RootLayout({
         </LayoutContent>
         <CookieConsentBanner />
         <Script
+          id="ghl-chat-widget"
+          src="https://widgets.leadconnectorhq.com/loader.js"
+          data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js"
+          data-widget-id="6b18c19adccf9dfe615ebd23"
+          strategy="afterInteractive"
+          nonce={nonce}
+        />
+        <Script
           id="register-sw"
           strategy="afterInteractive"
           nonce={nonce}
