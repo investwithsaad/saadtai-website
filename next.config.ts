@@ -115,6 +115,12 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Old Hudson Valley guide link sent in Instagram DMs (Sep-Oct 2026)
+      {
+        source: "/hv-guide",
+        destination: "https://realsaadtai.com/",
+        permanent: false,
+      },
       // WordPress legacy redirects
       {
         source: "/frequently-asked-questions-faq",
