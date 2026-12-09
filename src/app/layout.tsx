@@ -150,7 +150,7 @@ export default async function RootLayout({
           id="ghl-chat-widget"
           src="https://widgets.leadconnectorhq.com/loader.js"
           data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js"
-          data-widget-id="6b18c19adccf9dfe615ebd23"
+          data-widget-id="6b18c17c3c4ee32782862814"
           strategy="afterInteractive"
           nonce={nonce}
         />
