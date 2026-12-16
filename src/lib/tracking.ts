@@ -1,12 +1,12 @@
 /**
- * Umami Analytics Tracking Utility
+ * Website analytics tracking utility
  * Provides a consistent interface for tracking events throughout the application
  */
 
 'use client'
 
-import { UserData } from './meta-conversions'
-import { UtmParameters, getUtmParameters } from './utm'
+import type { UserData } from './meta-conversions'
+import { getUtmParameters } from './utm'
 import { getUserProperties } from './user-properties'
 
 declare global {
@@ -46,40 +46,6 @@ function getCookie(name: string): string | undefined {
   const parts = value.split(`; ${name}=`)
   if (parts.length === 2) return parts.pop()?.split(';').shift()
   return undefined
-}
-
-/**
- * Get GA4 Client ID from gtag global
- */
-async function getGA4ClientId(): Promise<string | undefined> {
-  if (typeof window === 'undefined' || typeof (window as any).gtag === 'undefined') return undefined
-
-  return new Promise((resolve) => {
-    try {
-      (window as any).gtag('get', 'client_id', (id: string) => {
-        resolve(id || undefined)
-      })
-    } catch (error) {
-      resolve(undefined)
-    }
-  })
-}
-
-/**
- * Get GA4 Session ID from gtag global
- */
-async function getGA4SessionId(): Promise<string | undefined> {
-  if (typeof window === 'undefined' || typeof (window as any).gtag === 'undefined') return undefined
-
-  return new Promise((resolve) => {
-    try {
-      (window as any).gtag('get', 'session_id', (id: string) => {
-        resolve(id || undefined)
-      })
-    } catch (error) {
-      resolve(undefined)
-    }
-  })
 }
 
 /**
@@ -177,50 +143,42 @@ async function trackMetaDual(
   trackMetaServerSide(eventName, params, eventId, userData)
 }
 
-/**
- * Track event to Google Tag Manager dataLayer
- * Includes GA4 IDs, UTM parameters, and user properties
- */
+// The layout configures gtag.js directly. GA4 handles client/session IDs and
+// page views automatically. Never wait for an ID callback before navigation.
+function sendGA4Action(eventName: string) {
+  const gtag = (window as any).gtag
+  if (typeof gtag !== 'function') return
+
+  // Only send known action names and form categories. Event properties may
+  // contain chat text, contact details or URLs with personal information.
+  const form = /^form_submit_([a-z0-9_]{1,48})$/.exec(eventName)
+  if (form) {
+    gtag('event', 'generate_lead', { form_type: form[1] })
+  } else if (['cta_clicked', 'phone_click', 'email_click', 'chatbot_schedule_call'].includes(eventName)) {
+    gtag('event', eventName, {})
+  }
+}
+
 async function trackGTM(
   eventName: string,
   properties?: Record<string, string | number | boolean>
 ) {
-  if (typeof window === 'undefined' || !window.dataLayer) return
+  if (typeof window === 'undefined') return
 
   try {
-    // Get GA4 IDs (non-blocking async calls)
-    const [clientId, sessionId] = await Promise.all([
-      getGA4ClientId(),
-      getGA4SessionId(),
-    ])
-
-    // Get UTM parameters and user properties
-    const utmParams = getUtmParameters()
-    const userProps = getUserProperties()
-
-    // Build complete event object
-    const eventData = {
-      event: eventName,
-      ...properties,
-      // GA4 IDs
-      ...(clientId && { ga_client_id: clientId }),
-      ...(sessionId && { ga_session_id: sessionId }),
-      // UTM parameters
-      ...utmParams,
-      // User properties
-      ...userProps,
-    }
-
-    window.dataLayer.push(eventData)
-  } catch (error) {
-    // Fallback to basic event if GA4 ID extraction fails
-    if (typeof window !== 'undefined' && window.dataLayer) {
-      window.dataLayer.push({
-        event: eventName,
-        ...properties,
-      })
-    }
+    sendGA4Action(eventName)
+  } catch {
+    // A blocked tag must not interrupt the form or other tracking.
   }
+
+  if (!window.dataLayer) return
+  const eventData = { event: eventName, ...properties }
+  try {
+    Object.assign(eventData, getUtmParameters(), getUserProperties())
+  } catch {
+    // Storage may be unavailable. Keep the basic event.
+  }
+  window.dataLayer.push(eventData)
 }
 
 /**
