@@ -179,14 +179,15 @@ const nextConfig: NextConfig = {
         destination: "/listings",
         permanent: true,
       },
+      // Point straight at the final URL (/contact-us itself redirects to /), avoiding a two-hop chain
       {
         source: "/property-inquiry-form",
-        destination: "/contact-us",
+        destination: "/",
         permanent: true,
       },
       {
         source: "/property-inquiry/:path*",
-        destination: "/contact-us",
+        destination: "/",
         permanent: true,
       },
       {

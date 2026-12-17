@@ -5,6 +5,7 @@
  */
 
 import { captureLeadInFUB } from '@/lib/followupboss'
+import { detectAiReferrer, heardAboutLabel, type LeadAttribution } from '@/lib/lead-attribution'
 
 export interface FormSubmissionRequest {
   formType: 'lead_form' | 'qualified_investor_form' | 'investment_calculator' | 'calculator_access'
@@ -19,6 +20,7 @@ export interface FormSubmissionRequest {
     timeline?: string
     condition?: string
     isQualified?: boolean
+    attribution?: LeadAttribution
     [key: string]: any
   }
 }
@@ -28,7 +30,8 @@ export async function POST(request: Request) {
     const body: FormSubmissionRequest = await request.json()
     const { formType, data } = body
 
-    console.log('Form submission received:', { formType, data })
+    // Do not log submitted values: they contain personal data
+    console.log('Form submission received:', { formType })
 
     // Validate required fields
     if (!data.name && (!data.firstname || !data.lastname)) {
@@ -50,10 +53,6 @@ export async function POST(request: Request) {
     const firstName = data.firstname || data.name?.split(' ')[0] || 'Unknown'
     const lastName = data.lastname || data.name?.split(' ').slice(1).join(' ') || ''
 
-    console.log('Extracted name:', { firstName, lastName })
-    console.log('Phone:', data.phone)
-    console.log('Email:', data.email)
-
     // Build notes from form data
     const notes = buildNotesFromFormData(formType, data)
 
@@ -65,10 +64,15 @@ export async function POST(request: Request) {
       phone: data.phone,
       source: getSourceForFormType(formType),
       notes,
-      tags: getTagsForFormType(formType),
+      tags: [...getTagsForFormType(formType), ...getAttributionTags(data.attribution)],
     })
 
-    console.log('FUB result:', result)
+    if (!result) {
+      // The visitor still sees success; this log line is the only signal that a lead did not reach the CRM
+      console.error('LEAD_CAPTURE_FAILED', { formType })
+    } else {
+      console.log('Lead captured', { formType, leadId: result.id })
+    }
 
     return Response.json({
       success: !!result,
@@ -107,6 +111,21 @@ function buildNotesFromFormData(formType: string, data: Record<string, any>): st
   // Timestamp if provided
   if (data.timestamp) parts.push(`Submitted: ${data.timestamp}`)
 
+  // Attribution: how the lead found Saad
+  const a: LeadAttribution | undefined = data.attribution
+  if (a) {
+    const heard = heardAboutLabel(a.heardAbout)
+    parts.push(`How they found Saad (self-reported): ${heard ?? 'not answered'}`)
+    const ai = detectAiReferrer(a.referrer)
+    if (a.referrer) parts.push(`First referrer: ${a.referrer}${ai ? ` (AI assistant: ${ai})` : ''}`)
+    else parts.push('First referrer: none (direct, app or private browsing)')
+    if (a.landingPage) parts.push(`Landing page: ${a.landingPage}`)
+    if (a.submittedFrom) parts.push(`Submitted from: ${a.submittedFrom}`)
+    if (a.utm && Object.keys(a.utm).length > 0) {
+      parts.push(`UTM: ${Object.entries(a.utm).map(([k, v]) => `${k}=${v}`).join(', ')}`)
+    }
+  }
+
   return parts.join('\n')
 }
 
@@ -122,6 +141,21 @@ function getSourceForFormType(formType: string): string {
   }
 
   return sourceMap[formType] || 'website_form'
+}
+
+/**
+ * CRM tags from attribution, so leads can be filtered by source.
+ * heard-* is what the lead said; ref-ai-* is what the browser referrer showed.
+ */
+function getAttributionTags(attribution?: LeadAttribution): string[] {
+  if (!attribution) return []
+  const tags: string[] = []
+  const safe = (v: string) => v.toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40)
+  if (attribution.heardAbout) tags.push(`heard-${safe(attribution.heardAbout)}`)
+  const ai = detectAiReferrer(attribution.referrer)
+  if (ai) tags.push(`ref-ai-${ai}`)
+  if (attribution.utm?.utm_source) tags.push(`utm-${safe(attribution.utm.utm_source)}`)
+  return tags
 }
 
 /**

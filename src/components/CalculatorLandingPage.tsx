@@ -6,6 +6,7 @@ import { motion } from 'framer-motion'
 import { Container, Section, Heading, Text, FormInput } from '@/components/ui'
 import { COLORS } from '@/lib/colors'
 import { trackFormSubmission } from '@/lib/tracking'
+import { getLeadAttribution } from '@/lib/lead-attribution'
 
 interface CalculatorLandingPageProps {
   onSuccess: () => void
@@ -43,6 +44,7 @@ export function CalculatorLandingPage({ onSuccess }: CalculatorLandingPageProps)
             name: formData.firstName,
             email: formData.email,
             timestamp: new Date().toISOString(),
+            attribution: getLeadAttribution(),
           },
         }),
       })

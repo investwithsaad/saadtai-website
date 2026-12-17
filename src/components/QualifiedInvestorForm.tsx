@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { FormInput } from '@/components/ui'
 import { COLORS } from '@/lib/colors'
 import { trackFormSubmission } from '@/lib/tracking'
+import { getLeadAttribution } from '@/lib/lead-attribution'
 
 type FormState = 'idle' | 'submitting' | 'success' | 'error' | 'disqualified'
 type FormStep = 'units-selling' | 'timeline' | 'condition' | 'name' | 'phone' | 'email'
@@ -76,6 +77,7 @@ export function QualifiedInvestorForm({ onSuccess }: QualifiedInvestorFormProps)
             condition: formData.condition,
             timestamp: new Date().toISOString(),
             isQualified: true,
+            attribution: getLeadAttribution(),
           },
         }),
       })

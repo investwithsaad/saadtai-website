@@ -14,6 +14,7 @@ import {
   FormInput,
 } from '@/components/ui'
 import { COLORS } from '@/lib/colors'
+import { HEARD_ABOUT_OPTIONS, getLeadAttribution } from '@/lib/lead-attribution'
 
 /**
  * LEAD FORM - Reusable form component
@@ -93,6 +94,26 @@ export function LeadFormContent({
         rows={5}
         disabled={isSubmitting}
       />
+
+      <div className="flex flex-col gap-2">
+        <label htmlFor="heardAbout" className="text-sm font-medium" style={{ color: COLORS.dark }}>
+          How did you find me? (optional)
+        </label>
+        <select
+          id="heardAbout"
+          name="heardAbout"
+          defaultValue=""
+          disabled={isSubmitting}
+          className="w-full px-4 py-3 rounded-xl border-2 outline-none text-gray-800 focus:border-blue-500 transition-colors bg-white/50"
+        >
+          <option value="">Select one</option>
+          {HEARD_ABOUT_OPTIONS.map((o) => (
+            <option key={o.value} value={o.value}>
+              {o.label}
+            </option>
+          ))}
+        </select>
+      </div>
 
       {state === 'error' && (
         <div className="p-3 bg-red-100 border border-red-400 text-red-700 rounded">
@@ -182,9 +203,8 @@ export function UniversalLeadForm({
         email: formData.get('email') || undefined,
         comments: formData.get('comments') || undefined,
         timestamp: new Date().toISOString(),
+        attribution: getLeadAttribution(formData.get('heardAbout')),
       }
-
-      console.log('Form data being submitted:', submitData)
 
       const response = await fetch('/api/forms/submit', {
         method: 'POST',

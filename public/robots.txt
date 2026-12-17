@@ -1,46 +1,49 @@
-# robots.txt for Invest with Saad
-# Optimized for both traditional SEO and AI discovery
-# Last Updated: 2026-01-31
+# robots.txt for saadtherealtor.com
+# Open to search engines and AI search/assistant crawlers so the site can be
+# found in Google, Bing/Copilot, ChatGPT Search, Perplexity, Gemini and Claude.
+# Last updated: 2026-12-17
+#
+# Notes
+# - A crawler that matches a named group below ignores the "*" group, so every
+#   group repeats the same disallow rules.
+# - No Crawl-delay: Google ignores it and Bing (which feeds Copilot and
+#   ChatGPT's web results) slows its crawl when it is set.
+# - /_next/ is not blocked: crawlers need its CSS and JS to render pages.
 
-# Allow all bots (including AI crawlers and Bing for ChatGPT access)
 User-agent: *
 Allow: /
+Disallow: /api/
 Disallow: /admin
 Disallow: /private
-Disallow: /api/
-Disallow: /*.json$
-Disallow: /_next/
-Crawl-delay: 1
 
-# Specific: Bing Bot (feeds ChatGPT)
-User-agent: Bingbot
-Allow: /
-Crawl-delay: 1
-
-# Specific: Claude/Anthropic
-User-agent: Claude-Web
-Allow: /
-Crawl-delay: 0
-
-# Specific: Google
+# Search engines
 User-agent: Googlebot
-Allow: /
-Crawl-delay: 0
-
-# Specific: GPTBot (OpenAI)
-User-agent: GPTBot
-Allow: /
-Crawl-delay: 0
-
-# Specific: Perplexity
-User-agent: PerplexityBot
-Allow: /
-Crawl-delay: 0
-
-# Specific: Applebot (Siri, Spotlight, etc)
+User-agent: Bingbot
 User-agent: Applebot
+User-agent: DuckDuckBot
 Allow: /
-Crawl-delay: 1
+Disallow: /api/
+Disallow: /admin
+Disallow: /private
 
-# Sitemap references
+# AI search and assistant crawlers
+# OpenAI: OAI-SearchBot = ChatGPT search results, ChatGPT-User = user-requested fetches, GPTBot = model training
+# Anthropic: Claude-SearchBot = search, Claude-User = user-requested fetches, ClaudeBot = model training
+# Perplexity: PerplexityBot = search index, Perplexity-User = user-requested fetches
+# Google-Extended = use in Gemini (does not affect Google Search ranking)
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /private
+
 Sitemap: https://www.saadtherealtor.com/sitemap.xml

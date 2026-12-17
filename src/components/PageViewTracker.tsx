@@ -5,6 +5,7 @@ import { useEffect } from 'react'
 import { trackPageView } from '@/lib/tracking'
 import { getUtmParameters, initializeUtmTracking } from '@/lib/utm'
 import { initializeUserProperties, updateUserProperties } from '@/lib/user-properties'
+import { initializeFirstTouch } from '@/lib/lead-attribution'
 
 /**
  * PageViewTracker
@@ -18,6 +19,9 @@ export function PageViewTracker() {
   useEffect(() => {
     // Initialize UTM tracking on first mount
     initializeUtmTracking()
+
+    // Record the external referrer and landing page (first touch) for lead attribution
+    initializeFirstTouch()
 
     // Initialize user properties on first mount
     initializeUserProperties()

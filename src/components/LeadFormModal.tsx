@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { LeadFormContent } from './Forms'
 import { COLORS } from '@/lib/colors'
 import { trackFormSubmission } from '@/lib/tracking'
+import { getLeadAttribution } from '@/lib/lead-attribution'
 
 interface LeadFormModalProps {
   isOpen: boolean
@@ -46,6 +47,7 @@ export function LeadFormModal({ isOpen, onClose, prefillComments }: LeadFormModa
             email: formData.get('email') || undefined,
             comments: formData.get('comments') || undefined,
             timestamp: new Date().toISOString(),
+            attribution: getLeadAttribution(formData.get('heardAbout')),
           },
         }),
       })
