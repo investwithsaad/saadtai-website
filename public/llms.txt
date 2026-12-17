@@ -1,6 +1,6 @@
 # Saad Tai | Multifamily & Investment Property Realtor (https://www.saadtherealtor.com)
 
-> Saad Tai is a licensed real estate salesperson with Real Broker NY LLC who works with buyers and sellers of 2–4 unit and small multifamily investment properties in New York's Capital Region (Albany, Schenectady, Troy) and Kissimmee, Florida. This site publishes deal-analysis education, market guides and selling resources for rental-property investors.
+> Saad Tai is a licensed real estate salesperson with Real Broker NY LLC who works with buyers and sellers of 2–4 unit, small apartment (5–20 unit) and mixed-use investment properties in New York's Capital Region (Albany, Schenectady, Troy, Cohoes) and Hudson Valley (Kingston, New Paltz, Poughkeepsie), and in Kissimmee, Florida. This site publishes deal-analysis education, market guides and selling resources for rental-property investors.
 
 ## Key pages
 - [/](https://www.saadtherealtor.com/): Home: who Saad works with and how to book a consultation
@@ -18,6 +18,7 @@
 - [Complete 1031 Exchange Guide for Multifamily Investors](https://www.saadtherealtor.com/investing/1031-exchange-multifamily-strategy): Use 1031 exchanges to defer taxes, upgrade properties, and compound wealth without paying capital gains.
 - [Albany Multifamily Cap Rates 2026: 7.5-8.0% Market Guide](https://www.saadtherealtor.com/investing/albany-multifamily-investing): Albany multifamily investing 2026: Cap rates 7.5-8.0%, median home $285K, rents $1,450-$1,700, 4.8% appreciation. NY capital city investors guide.
 - [Best Multifamily Markets 2026: NY, Jacksonville, Kissimmee](https://www.saadtherealtor.com/investing/best-multifamily-markets-2026): Compare Capital Region, Jacksonville, and Kissimmee by cap rates, rents, appreciation, and risk for 2026.
+- [Buying a 5–20 Unit Apartment Building in Upstate New York](https://www.saadtherealtor.com/investing/buying-apartment-buildings-upstate-ny): Financing, valuation and city-by-city tenant rules (Good Cause Eviction, Kingston rent stabilization) for small apartment and mixed-use buildings in Albany, Troy, Schenectady, Cohoes, Kingston, New Paltz and Poughkeepsie.
 - [Cap Rate Guide: Calculate & Compare Multifamily Returns](https://www.saadtherealtor.com/investing/cap-rate-guide): Cap rate guide with formulas, benchmarks, real 2026 market examples for multifamily investing. Calculate cap rates and compare investment properties.
 - [Cap Rate vs Cash Flow: Which Should You Prioritize?](https://www.saadtherealtor.com/investing/cap-rate-vs-cash-flow): Understand cap rates and cash flow, calculate each metric, and choose the right priority for your investment goals.
 - [How to Evaluate a Multifamily Deal in Capital Region](https://www.saadtherealtor.com/investing/evaluate-multifamily-deals-capital-region): Master the 3-pillar framework: cash flow, value-add upside, and exit strategies. Learn what separates good deals from bad ones.
