@@ -26,7 +26,7 @@ export function Breadcrumb({ items, renderSchema = true }: BreadcrumbProps) {
   // Convert visual breadcrumbs to full URLs for schema
   const schemaItems = allItems.map(item => ({
     name: item.label,
-    url: item.href ? `${BASE_URL}${item.href}` : `${BASE_URL}`
+    url: item.href ? `${BASE_URL}${item.href}` : ''
   }))
 
   const breadcrumbSchema = getBreadcrumbSchema(schemaItems)

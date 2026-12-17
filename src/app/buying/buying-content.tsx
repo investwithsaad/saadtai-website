@@ -320,7 +320,7 @@ export function BuyingContent({ hero }: BuyingContentProps) {
                   <Text className="font-semibold text-slate-900">Albany Market Guide</Text>
                   <Text className="text-sm text-slate-600">Cap rates, rents, and neighborhoods in Albany NY.</Text>
                 </Link>
-                <Link href="/how-to/evaluate-multifamily-deals-capital-region" className="block p-4 bg-white border border-gray-200 rounded-lg hover:border-gray-400 transition-colors">
+                <Link href="/investing/evaluate-multifamily-deals-capital-region" className="block p-4 bg-white border border-gray-200 rounded-lg hover:border-gray-400 transition-colors">
                   <Text className="font-semibold text-slate-900">How to Evaluate Deals</Text>
                   <Text className="text-sm text-slate-600">Step-by-step deal analysis framework for the Capital Region.</Text>
                 </Link>
