@@ -47,7 +47,7 @@ export default function InvestmentPage() {
     "description": "Complete guides for multifamily real estate investing covering fundamentals, market analysis, cap rates, and location-specific investment opportunities.",
     "url": `${BASE_URL}/investing`,
     "mainEntity": sortedGuides.map(guide => ({
-      "@type": "Guide",
+      "@type": "Article",
       "name": guide.title,
       "description": guide.excerpt,
       "url": `${BASE_URL}/investing/${guide.id}`,

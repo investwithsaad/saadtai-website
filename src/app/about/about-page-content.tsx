@@ -18,8 +18,6 @@ import { EventBanner } from '@/components/EventBanner'
 import { trackEvent, trackMetaPageView } from '@/lib/tracking'
 import { useScrollTracking } from '@/hooks/useScrollTracking'
 import { CheckCircle, Award, Briefcase, MapPin, Target, TrendingUp } from 'lucide-react'
-import { SchemaRenderer } from '@/components/SchemaRenderer'
-import { getReviewSchema } from '@/lib/schema-generators'
 import { testimonials } from '@/data/testimonials'
 import { formatTextWithLineBreaks } from '@/lib/format-text'
 import { TestimonialsSection } from '@/components/TestimonialsSection'
@@ -37,14 +35,9 @@ export default function AboutPageContent({ hero }: AboutPageContentProps = {}) {
   const heroDescription = hero?.description || 'Licensed REALTOR® serving New York State and Florida. With deep expertise in New York\'s Capital Region (Albany-Schenectady) and Kissimmee, Florida. I\'m a portfolio-focused advisor—not just a transaction agent.'
   const heroCtaText = hero?.ctaText || 'Talk through your next move'
 
-  // Generate Review schemas for testimonials (all 5-star reviews)
-  const reviewSchemas = testimonials.map((testimonial) =>
-    getReviewSchema({
-      reviewRating: 5,
-      reviewBody: testimonial.text,
-      author: testimonial.author,
-    })
-  )
+  // Review structured data removed: Google does not accept reviews a business
+  // publishes about itself, and these testimonials carry no star rating.
+  // Point to Google Business Profile reviews instead.
 
   useEffect(() => {
     trackMetaPageView('about_page')
@@ -99,10 +92,6 @@ export default function AboutPageContent({ hero }: AboutPageContentProps = {}) {
 
   return (
     <>
-      {/* Render Review schemas */}
-      {reviewSchemas.map((schema, i) => (
-        <SchemaRenderer key={i} schema={schema} />
-      ))}
 
       <EventBanner />
 

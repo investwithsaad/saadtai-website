@@ -37,11 +37,9 @@ function FAQAccordionItem({ question, answer }: { question: string; answer: stri
           className={`text-gold-500 flex-shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`}
         />
       </button>
-      {isOpen && (
-        <div className="border-t border-gray-200 bg-gray-50 p-6">
-          <Text className="text-gray-700">{answer}</Text>
-        </div>
-      )}
+      <div className="border-t border-gray-200 bg-gray-50 p-6" hidden={!isOpen}>
+        <Text className="text-gray-700">{answer}</Text>
+      </div>
     </div>
   )
 }

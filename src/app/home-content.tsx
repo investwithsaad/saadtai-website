@@ -21,8 +21,6 @@ import { LeadFormModal } from '@/components/LeadFormModal'
 import { EventBanner } from '@/components/EventBanner'
 import { trackEvent } from '@/lib/tracking'
 import { useScrollTracking } from '@/hooks/useScrollTracking'
-import { SchemaRenderer } from '@/components/SchemaRenderer'
-import { getReviewSchema } from '@/lib/schema-generators'
 import { testimonials } from '@/data/testimonials'
 import { formatTextWithLineBreaks } from '@/lib/format-text'
 const TestimonialsSection = dynamic(
@@ -62,21 +60,12 @@ export function HomeContent({ hero }: HomeContentProps) {
   const whatYouGetRef = useScrollTracking({ sectionName: 'what_you_get' })
   const aboutMeRef = useScrollTracking({ sectionName: 'about_me' })
 
-  // Generate Review schemas for testimonials (all 5-star reviews)
-  const reviewSchemas = testimonials.map((testimonial) =>
-    getReviewSchema({
-      reviewRating: 5,
-      reviewBody: testimonial.text,
-      author: testimonial.author,
-    })
-  )
+  // Review structured data removed: Google does not accept reviews a business
+  // publishes about itself, and these testimonials carry no star rating.
+  // Point to Google Business Profile reviews instead.
 
   return (
     <>
-      {/* Render Review schemas */}
-      {reviewSchemas.map((schema, i) => (
-        <SchemaRenderer key={i} schema={schema} />
-      ))}
 
       <EventBanner />
 

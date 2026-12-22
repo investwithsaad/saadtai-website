@@ -21,7 +21,7 @@ export const getOrganizationSchema = (config?: {
   }
 }) => ({
   "@context": "https://schema.org",
-  "@type": ["Organization", "LocalBusiness", "FinancialService", "RealEstateAgent"],
+  "@type": ["Organization", "RealEstateAgent"],
   "@id": `${BASE_URL}/`,
   "name": companyInfo.name,
   "alternateName": "Invest with Saad",
@@ -37,10 +37,8 @@ export const getOrganizationSchema = (config?: {
   "email": companyInfo.contact.email,
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": companyInfo.contact.address.street,
     "addressLocality": companyInfo.contact.address.city,
     "addressRegion": companyInfo.contact.address.state,
-    "postalCode": companyInfo.contact.address.zip,
     "addressCountry": companyInfo.contact.address.country
   },
   "areaServed": [
@@ -52,7 +50,6 @@ export const getOrganizationSchema = (config?: {
     "Kissimmee",
     "Osceola County"
   ],
-  "foundingDate": "2015",
   "founder": {
     "@type": "Person",
     "name": "Saad Tai",
@@ -73,8 +70,9 @@ export const getOrganizationSchema = (config?: {
     "Investment Property Valuation"
   ],
   "sameAs": [
-    "https://www.facebook.com/saadtherealtor",
-    "https://www.instagram.com/saadtherealtor"
+    "https://www.facebook.com/profile.php?id=61577367974508",
+    "https://www.instagram.com/saadtherealtor/",
+    "https://www.linkedin.com/in/saad-haroon-tai/"
   ],
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
@@ -166,7 +164,8 @@ export const getBreadcrumbSchema = (items: Array<{
     "@type": "ListItem",
     "position": index + 1,
     "name": item.name,
-    "item": item.url
+    // Google allows omitting "item" on the last crumb (the current page)
+    ...(item.url ? { "item": item.url } : {})
   }))
 })
 
@@ -269,15 +268,7 @@ export const getWebsiteSchema = () => ({
   "@id": `${BASE_URL}/#website`,
   "url": `${BASE_URL}/`,
   "name": "Invest with Saad - Multifamily Investment Advisor",
-  "description": "Strategic multifamily investment guidance in Albany, NY and Kissimmee, FL",
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": {
-      "@type": "EntryPoint",
-      "urlTemplate": `${BASE_URL}/blog?search={search_term_string}`
-    },
-    "query-input": "required name=search_term_string"
-  }
+  "description": "Strategic multifamily investment guidance in Albany, NY and Kissimmee, FL"
 })
 
 // ============================================================================

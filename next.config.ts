@@ -10,6 +10,11 @@ const nextConfig: NextConfig = {
   // Modern output for better performance
   output: 'standalone',
 
+  // Blog posts and guides are read from disk at request time; make sure they ship with the server bundle
+  outputFileTracingIncludes: {
+    '/**': ['./posts/**/*', './guides/**/*'],
+  },
+
   experimental: {
     optimizePackageImports: ['lucide-react', 'framer-motion', 'recharts'],
   },
@@ -35,7 +40,7 @@ const nextConfig: NextConfig = {
   compress: true,
   
   // Production optimizations
-  productionBrowserSourceMaps: true,
+  productionBrowserSourceMaps: false,
   
   // Reduce initial JavaScript payload
   webpack: (config, { isServer }) => {
@@ -179,14 +184,15 @@ const nextConfig: NextConfig = {
         destination: "/listings",
         permanent: true,
       },
+      // Point straight at the final URL (/contact-us itself redirects to /), avoiding a two-hop chain
       {
         source: "/property-inquiry-form",
-        destination: "/contact-us",
+        destination: "/",
         permanent: true,
       },
       {
         source: "/property-inquiry/:path*",
-        destination: "/contact-us",
+        destination: "/",
         permanent: true,
       },
       {
@@ -268,37 +274,63 @@ const nextConfig: NextConfig = {
       // How-to guide redirects
       {
         source: "/first-time-buyer-guide",
-        destination: "/how-to/first-time-homebuyer",
+        destination: "/investing/first-time-homebuyer",
         permanent: true,
       },
       {
         source: "/first-time-homebuyer",
-        destination: "/how-to/first-time-homebuyer",
+        destination: "/investing/first-time-homebuyer",
         permanent: true,
       },
       {
         source: "/1031-exchange-multifamily-strategy",
-        destination: "/how-to/1031-exchange-multifamily-strategy",
+        destination: "/investing/1031-exchange-multifamily-strategy",
         permanent: true,
       },
       {
         source: "/best-multifamily-markets-2026",
-        destination: "/how-to/best-multifamily-markets-2026",
+        destination: "/investing/best-multifamily-markets-2026",
         permanent: true,
       },
       {
         source: "/negative-cash-flow-warning-signs",
-        destination: "/how-to/negative-cash-flow-warning-signs",
+        destination: "/investing/negative-cash-flow-warning-signs",
         permanent: true,
       },
       {
         source: "/cap-rate-vs-cash-flow",
-        destination: "/how-to/cap-rate-vs-cash-flow",
+        destination: "/investing/cap-rate-vs-cash-flow",
         permanent: true,
       },
       {
         source: "/evaluate-multifamily-deals-capital-region",
-        destination: "/how-to/evaluate-multifamily-deals-capital-region",
+        destination: "/investing/evaluate-multifamily-deals-capital-region",
+        permanent: true,
+      },
+      // Root-level guide URLs removed in Feb 2026 without redirects (Search Console 404s)
+      {
+        source: "/cap-rate-guide",
+        destination: "/investing/cap-rate-guide",
+        permanent: true,
+      },
+      {
+        source: "/multifamily-investment-guide",
+        destination: "/investing/multifamily-investment-guide",
+        permanent: true,
+      },
+      {
+        source: "/albany-multifamily-investing",
+        destination: "/investing/albany-multifamily-investing",
+        permanent: true,
+      },
+      {
+        source: "/schenectady-multifamily-investing",
+        destination: "/investing/schenectady-multifamily-investing",
+        permanent: true,
+      },
+      {
+        source: "/troy-multifamily-investing",
+        destination: "/investing/troy-multifamily-investing",
         permanent: true,
       },
       // Old how-to routes consolidated to /investing/[guide-id]

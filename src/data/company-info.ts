@@ -15,7 +15,7 @@ export const companyInfo = {
   name: "Invest with Saad",
   tagline: "Multifamily Investment Advisor & Portfolio Strategy Guide",
 
-  description: "Invest with Saad specializes in strategic guidance for small multifamily investors in New York's Capital Region and Kissimmee, Florida. We help investors scale smarter, sell faster, and plan better exits through disciplined analysis, off-market deal sourcing, and responsive transaction management. With 10+ years of boots-on-the-ground market knowledge across both markets, we help you avoid costly mistakes and maximize your portfolio returns.",
+  description: "Invest with Saad specializes in strategic guidance for small multifamily investors in New York's Capital Region and Kissimmee, Florida. We help investors scale smarter, sell faster, and plan better exits through disciplined analysis, off-market deal sourcing, and responsive transaction management. With nearly five years of hands-on real estate experience and a background in technology and cybersecurity, we help you avoid costly mistakes and maximize your portfolio returns.",
 
   contact: {
     phone: "+1 518-667-9351",
@@ -70,7 +70,7 @@ export const companyInfo = {
 export const founder = {
   name: "Saad Tai",
   title: "Multifamily Investment Advisor & Real Estate Specialist",
-  background: "Real estate investment specialist with 10+ years of experience helping small multifamily investors in the Capital Region. Deep market knowledge of Albany, Schenectady, and surrounding areas. Specializes in deal analysis, portfolio strategy, and investor-grade transaction management.",
+  background: "Licensed real estate agent with nearly five years of experience helping small multifamily investors in the Capital Region, with a background in technology and cybersecurity. Deep market knowledge of Albany, Schenectady, and surrounding areas. Specializes in deal analysis, portfolio strategy, and investor-grade transaction management.",
   motivation: "Real estate investing is my day job, night hobby, and weekend conversation starter. I treat every client's investment like it's my own money on the line—because I only recommend deals that actually work.",
   personalStory: `I've walked, analyzed, and closed properties across every neighborhood from Albany to Schenectady. That boots-on-the-ground insight helps investors identify opportunities, avoid overpaying, and time their exits strategically.`,
 

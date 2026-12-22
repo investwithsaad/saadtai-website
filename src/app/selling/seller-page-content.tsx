@@ -405,7 +405,7 @@ export default function SellerPageContent({ hero }: SellerPageContentProps) {
                   <Text className="font-semibold text-slate-900">Cap Rate Guide</Text>
                   <Text className="text-sm text-slate-600">Understand how cap rates affect your sale price.</Text>
                 </Link>
-                <Link href="/how-to/1031-exchange-multifamily-strategy" className="block p-4 bg-white border border-gray-200 rounded-lg hover:border-gray-400 transition-colors">
+                <Link href="/investing/1031-exchange-multifamily-strategy" className="block p-4 bg-white border border-gray-200 rounded-lg hover:border-gray-400 transition-colors">
                   <Text className="font-semibold text-slate-900">1031 Exchange Strategy</Text>
                   <Text className="text-sm text-slate-600">Defer taxes and redeploy capital into your next deal.</Text>
                 </Link>

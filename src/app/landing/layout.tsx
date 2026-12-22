@@ -22,6 +22,8 @@ const lora = Lora({
 export const metadata: Metadata = {
   title: "Off-Market Multifamily Deals | Saad Tai",
   description: "Learn how to stop competing for the same seller leads as other multifamily investors. Find off-market deals without PropStream, mailers, or cold calling.",
+  // Paid-ads landing page: keep it out of search results so it does not compete with the homepage
+  robots: { index: false, follow: true },
 }
 
 export default function LandingLayout({
