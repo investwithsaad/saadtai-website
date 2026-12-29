@@ -3,7 +3,7 @@ import Script from "next/script"
 import { headers } from 'next/headers'
 import { LayoutContent } from "@/app/layout-content"
 import { SchemaRenderer } from "@/components/SchemaRenderer"
-import { getOrganizationSchema, getWebsiteSchema } from "@/lib/schema-generators"
+import { getIdentitySchemas, getWebsiteSchema } from "@/lib/schema-generators"
 import { BASE_URL } from "@/lib/metadata-factory"
 import { CookieConsentBanner } from "@/components/CookieConsent"
 import { TrackingScripts } from "@/components/TrackingScripts"
@@ -96,7 +96,7 @@ export default async function RootLayout({
       <head>
 
         {/* Schema Markup */}
-        <SchemaRenderer schema={getOrganizationSchema()} nonce={nonce} />
+        <SchemaRenderer schemas={getIdentitySchemas()} nonce={nonce} />
         <SchemaRenderer schema={getWebsiteSchema()} nonce={nonce} />
 
         {/* Google Consent Mode v2 - must be set before gtag loads */}

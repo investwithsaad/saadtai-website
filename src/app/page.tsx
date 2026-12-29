@@ -1,5 +1,6 @@
 // import { getPage } from '@/lib/sanity.queries'
 import { HomeContent } from './home-content'
+import { HomePathways } from '@/components/hudson-valley/HomePathways'
 import { createPageMetadata } from '@/lib/metadata-factory'
 
 const defaultHero = {
@@ -13,8 +14,9 @@ export async function generateMetadata() {
   // const page = await getPage('home')
 
   return createPageMetadata({
-    title: 'Multifamily Investment Advisor | Albany NY & Kissimmee FL | Saad Tai',
-    description: 'Multifamily investment advisor serving Albany, Schenectady, Troy NY and Kissimmee FL. Honest underwriting, off-market deals, and strategic exit planning.',
+    // Previous (for rollback): 'Multifamily Investment Advisor | Albany NY & Kissimmee FL | Saad Tai'
+    title: 'Saad Tai | Hudson Valley Homes & Upstate NY Investing',
+    description: 'Hudson Valley homes and relocation from NYC, plus multifamily investing in Albany, Schenectady, Troy and Kingston. Saad Tai, Real Broker NY LLC.',
     path: '/',
     ogImage: undefined,
   })
@@ -24,5 +26,10 @@ export default async function Home() {
   // TODO: Re-enable Sanity when environment variables are configured
   // const page = await getPage('home')
 
-  return <HomeContent hero={defaultHero} />
+  return (
+    <>
+      <HomePathways />
+      <HomeContent hero={defaultHero} />
+    </>
+  )
 }

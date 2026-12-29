@@ -1,6 +1,6 @@
-# Saad Tai | Multifamily & Investment Property Realtor (https://www.saadtherealtor.com)
+# Saad Tai | Hudson Valley Homes & Upstate NY Investment Property (https://www.saadtherealtor.com)
 
-> Saad Tai is a licensed real estate salesperson with Real Broker NY LLC who works with buyers and sellers of 2–4 unit, small apartment (5–20 unit) and mixed-use investment properties in New York's Capital Region (Albany, Schenectady, Troy, Cohoes) and Hudson Valley (Kingston, New Paltz, Poughkeepsie), and in Kissimmee, Florida. This site publishes deal-analysis education, market guides and selling resources for rental-property investors.
+> Saad Tai is a licensed real estate salesperson with Real Broker NY LLC. He helps people move from New York City to the Hudson Valley and buy primary or weekend homes there (Kingston, Saugerties, Woodstock, Rhinebeck, Poughkeepsie, Beacon, Cold Spring), and he works with buyers and sellers of 2–4 unit, small apartment (5–20 unit) and mixed-use investment properties in New York's Capital Region (Albany, Schenectady, Troy, Cohoes) and Hudson Valley (Kingston, New Paltz, Poughkeepsie), and in Kissimmee, Florida. This site publishes Hudson Valley town guides with dated, sourced market data, plus deal-analysis education, market guides and selling resources for rental-property investors.
 
 ## Key pages
 - [/](https://www.saadtherealtor.com/): Home: who Saad works with and how to book a consultation
@@ -13,6 +13,18 @@
 - [/calculator](https://www.saadtherealtor.com/calculator): Multifamily investment calculator (email required)
 - [/faq](https://www.saadtherealtor.com/faq): Investor FAQs
 - [/vip-investor-list](https://www.saadtherealtor.com/vip-investor-list): Off-market deal list sign-up
+
+## Hudson Valley homes and relocation
+- [/hudson-valley](https://www.saadtherealtor.com/hudson-valley): Hudson Valley overview: towns by lifestyle (train access, walkable, land, water, historic), what each budget buys, and weekend-home questions. Median prices are Redfin, three months ending November 2026.
+- [/hudson-valley/relocation-guide](https://www.saadtherealtor.com/hudson-valley/relocation-guide): Free guide "Find Your Hudson Valley Town" (email required); all town pages below are free to read without it.
+- [Living in Kingston, NY](https://www.saadtherealtor.com/hudson-valley/kingston): Kingston town guide: prices, NYC travel by car and transit, trade-offs, ownership costs and FAQs.
+- [Living in Saugerties, NY](https://www.saadtherealtor.com/hudson-valley/saugerties): Saugerties town guide: prices, NYC travel by car and transit, trade-offs, ownership costs and FAQs.
+- [Living in Woodstock, NY](https://www.saadtherealtor.com/hudson-valley/woodstock): Woodstock town guide: prices, NYC travel by car and transit, trade-offs, ownership costs and FAQs.
+- [Living in Rhinebeck, NY](https://www.saadtherealtor.com/hudson-valley/rhinebeck): Rhinebeck town guide: prices, NYC travel by car and transit, trade-offs, ownership costs and FAQs.
+- [Living in Poughkeepsie, NY](https://www.saadtherealtor.com/hudson-valley/poughkeepsie): Poughkeepsie town guide: prices, NYC travel by car and transit, trade-offs, ownership costs and FAQs.
+- [Living in Beacon, NY](https://www.saadtherealtor.com/hudson-valley/beacon): Beacon town guide: prices, NYC travel by car and transit, trade-offs, ownership costs and FAQs.
+- [Living in Cold Spring, NY](https://www.saadtherealtor.com/hudson-valley/cold-spring): Cold Spring town guide: prices, NYC travel by car and transit, trade-offs, ownership costs and FAQs.
+- [/contact](https://www.saadtherealtor.com/contact): Contact Saad Tai
 
 ## Market and how-to guides
 - [Complete 1031 Exchange Guide for Multifamily Investors](https://www.saadtherealtor.com/investing/1031-exchange-multifamily-strategy): Use 1031 exchanges to defer taxes, upgrade properties, and compound wealth without paying capital gains.

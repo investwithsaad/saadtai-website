@@ -72,6 +72,7 @@ export function HomeContent({ hero }: HomeContentProps) {
       {/* Hero Section */}
       <HeroSection
         ref={heroRef}
+        headingLevel="h2"
         headline={hero?.headline || ''}
         description={hero?.description || ''}
         ctaText={hero?.ctaText || 'Talk through your next move'}

@@ -35,6 +35,11 @@ export const headerNavConfig: HeaderNavConfig = {
     },
     {
       type: 'link',
+      label: 'Hudson Valley',
+      href: '/hudson-valley'
+    },
+    {
+      type: 'link',
       label: 'About',
       href: '/about'
     },

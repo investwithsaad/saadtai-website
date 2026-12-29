@@ -21,12 +21,14 @@ const headingVariants = cva(
 
 interface HeadingProps extends Omit<HTMLAttributes<HTMLHeadingElement>, "color">, VariantProps<typeof headingVariants> {
   color?: HeadingColorOption
+  /** Override the rendered tag while keeping the visual size */
+  as?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
 }
 
 
 export const Heading = forwardRef<HTMLHeadingElement, HeadingProps>(
-  ({ className, size = "h2", color, style, ...props }, ref) => {
-    const Comp = size as ElementType
+  ({ className, size = "h2", color, style, as, ...props }, ref) => {
+    const Comp = (as || size) as ElementType
     let headingStyle = style || {}
     let finalColor = color
 

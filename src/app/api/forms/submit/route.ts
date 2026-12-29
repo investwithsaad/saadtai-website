@@ -1,14 +1,23 @@
 /**
- * Consolidated form submission endpoint
- * Handles all lead form submissions and captures to Follow Up Boss
- * Replaces: /api/lead-submission and /api/capture-lead
+ * Consolidated form submission endpoint.
+ * Delivers every website lead to the CRM through deliverLead() (src/lib/crm.ts).
+ * The visitor only sees success when a CRM accepted the lead; otherwise the
+ * route returns 502 and the form shows an error with Saad's phone number.
  */
 
-import { captureLeadInFUB } from '@/lib/followupboss'
+import { deliverLead, type BusinessLine } from '@/lib/crm'
 import { detectAiReferrer, heardAboutLabel, type LeadAttribution } from '@/lib/lead-attribution'
 
 export interface FormSubmissionRequest {
-  formType: 'lead_form' | 'qualified_investor_form' | 'investment_calculator' | 'calculator_access'
+  formType:
+    | 'lead_form'
+    | 'qualified_investor_form'
+    | 'investment_calculator'
+    | 'calculator_access'
+    | 'hv_guide_request'
+    | 'hv_buyer_profile'
+    | 'hv_consultation'
+    | 'contact_form'
   data: {
     firstname?: string
     lastname?: string
@@ -33,16 +42,25 @@ export async function POST(request: Request) {
     // Do not log submitted values: they contain personal data
     console.log('Form submission received:', { formType })
 
-    // Validate required fields
-    if (!data.name && (!data.firstname || !data.lastname)) {
+    // Honeypot: real visitors never fill this hidden field
+    if (data.company_website) {
+      return Response.json({ success: true, message: 'Form submitted' })
+    }
+
+    // Validate required fields (a first name alone is enough for the short guide forms)
+    if (!data.name && !data.firstname) {
       return Response.json(
         { error: 'Name or firstname/lastname is required' },
         { status: 400 }
       )
     }
 
-    // Calculator access only requires email, not phone
-    if (formType !== 'calculator_access' && !data.phone) {
+    // Calculator access and the Hudson Valley guide/profile forms only require email
+    const emailOnly = ['calculator_access', 'hv_guide_request', 'hv_buyer_profile']
+    if (emailOnly.includes(formType) && !data.email) {
+      return Response.json({ error: 'Email is required' }, { status: 400 })
+    }
+    if (!emailOnly.includes(formType) && !data.phone) {
       return Response.json(
         { error: 'Phone is required' },
         { status: 400 }
@@ -56,39 +74,66 @@ export async function POST(request: Request) {
     // Build notes from form data
     const notes = buildNotesFromFormData(formType, data)
 
-    // Capture to Follow Up Boss
-    const result = await captureLeadInFUB({
+    const businessLine = getBusinessLine(formType, data)
+    const result = await deliverLead({
       firstName,
       lastName,
       email: data.email,
       phone: data.phone,
+      businessLine,
+      formType,
       source: getSourceForFormType(formType),
       notes,
-      tags: [...getTagsForFormType(formType), ...getAttributionTags(data.attribution)],
+      tags: [
+        ...getTagsForFormType(formType),
+        `line-${businessLine}`,
+        ...getAttributionTags(data.attribution),
+      ],
+      fields: {
+        guide_requested: formType === 'hv_guide_request' ? 'hudson-valley-relocation-guide' : undefined,
+        consultation_requested: formType === 'hv_consultation' ? 'yes' : undefined,
+        purchase_timeline: data.timeline,
+        budget: data.budget,
+        preferred_towns: data.preferredTowns,
+        home_use: data.homeUse,
+        property_preferences: data.propertyPreferences,
+        landing_page: data.attribution?.landingPage,
+        first_referrer: data.attribution?.referrer,
+        heard_about: data.attribution?.heardAbout,
+        utm_source: data.attribution?.utm?.utm_source,
+        utm_medium: data.attribution?.utm?.utm_medium,
+        utm_campaign: data.attribution?.utm?.utm_campaign,
+      },
     })
 
-    if (!result) {
-      // The visitor still sees success; this log line is the only signal that a lead did not reach the CRM
-      console.error('LEAD_CAPTURE_FAILED', { formType })
-    } else {
-      console.log('Lead captured', { formType, leadId: result.id })
+    if (!result.accepted) {
+      // Searchable in Vercel runtime logs; the daily health check looks for it
+      console.error('LEAD_CAPTURE_FAILED', { formType, businessLine, crm: result.crm, attempts: result.attempts })
+      return Response.json(
+        { success: false, error: 'lead_not_delivered', message: 'We could not send your request. Please call or text Saad directly.' },
+        { status: 502 }
+      )
     }
 
-    return Response.json({
-      success: !!result,
-      leadId: result?.id,
-      message: 'Form submitted successfully',
-    })
+    console.log('LEAD_CAPTURED', { formType, businessLine, crm: result.crm, attempts: result.attempts })
+    return Response.json({ success: true, leadId: result.id, message: 'Form submitted successfully' })
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error)
-    console.error('Form submission error:', errorMessage)
-
-    // Return optimistic response to not break user experience
-    return Response.json({
-      success: true,
-      message: 'Form submitted',
-    })
+    console.error('LEAD_CAPTURE_FAILED', { reason: 'exception', message: errorMessage })
+    return Response.json(
+      { success: false, error: 'server_error', message: 'We could not send your request. Please call or text Saad directly.' },
+      { status: 500 }
+    )
   }
+}
+
+/**
+ * Residential vs investment, so the CRM can route and report each business line separately
+ */
+function getBusinessLine(formType: string, data: Record<string, any>): BusinessLine {
+  if (formType.startsWith('hv_')) return 'residential'
+  if (data.businessLine === 'residential' || data.businessLine === 'investment') return data.businessLine
+  return 'investment'
 }
 
 /**
@@ -107,6 +152,14 @@ function buildNotesFromFormData(formType: string, data: Record<string, any>): st
   if (data.timeline) parts.push(`Sale Timeline: ${data.timeline}`)
   if (data.condition) parts.push(`Property Condition: ${data.condition}`)
   if (data.isQualified !== undefined) parts.push(`Qualified Lead: ${data.isQualified ? 'Yes' : 'No'}`)
+
+  // Hudson Valley buyer profile (collected after the guide request)
+  if (data.budget) parts.push(`Budget: ${data.budget}`)
+  if (data.preferredTowns) parts.push(`Preferred towns: ${data.preferredTowns}`)
+  if (data.homeUse) parts.push(`Home use: ${data.homeUse}`)
+  if (data.propertyPreferences) parts.push(`Property preferences: ${data.propertyPreferences}`)
+  if (formType === 'hv_guide_request') parts.push('Requested: Hudson Valley relocation guide')
+  if (formType === 'hv_consultation') parts.push('Requested: buyer consultation')
 
   // Timestamp if provided
   if (data.timestamp) parts.push(`Submitted: ${data.timestamp}`)
@@ -138,6 +191,10 @@ function getSourceForFormType(formType: string): string {
     qualified_investor_form: 'website_qualified_investor',
     investment_calculator: 'website_investment_calculator',
     calculator_access: 'website_calculator_access',
+    hv_guide_request: 'website_hv_relocation_guide',
+    hv_buyer_profile: 'website_hv_buyer_profile',
+    hv_consultation: 'website_hv_consultation',
+    contact_form: 'website_contact',
   }
 
   return sourceMap[formType] || 'website_form'
@@ -170,6 +227,10 @@ function getTagsForFormType(formType: string): string[] {
     qualified_investor_form: [baseTag, webLeadTag, 'qualified-investor', 'multifamily-investor'],
     investment_calculator: [baseTag, webLeadTag, 'calculator'],
     calculator_access: [baseTag, webLeadTag, 'calculator-access', 'high-intent'],
+    hv_guide_request: [baseTag, webLeadTag, 'hudson-valley', 'hv-guide-requested'],
+    hv_buyer_profile: [baseTag, webLeadTag, 'hudson-valley', 'hv-profile-completed'],
+    hv_consultation: [baseTag, webLeadTag, 'hudson-valley', 'hv-consultation-requested', 'high-intent'],
+    contact_form: [baseTag, webLeadTag, 'contact-form'],
   }
 
   return tagMap[formType] || [baseTag, webLeadTag]

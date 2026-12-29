@@ -4,6 +4,7 @@ import path from 'path'
 import { getBlogPosts } from '@/lib/blog-utils'
 import { getHowToGuides } from '@/lib/how-to-utils'
 import { BASE_URL } from '@/lib/metadata-factory'
+import { publishedTowns, LAST_REVIEWED } from '@/data/hudson-valley/towns'
 
 /**
  * Parse date string (YYYY-MM-DD) to Date object
@@ -84,7 +85,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }))
 
-  const allRoutes = [...mainNavRoutes, ...blogRoutes, ...guideRoutes, ...utilityRoutes, ...legalRoutes]
+  // Hudson Valley residential pages: lastModified is the date the data was last reviewed
+  const hvRoutes = [
+    { url: `${BASE_URL}/hudson-valley`, lastModified: parseDate(LAST_REVIEWED), changeFrequency: 'monthly' as const, priority: 0.95 },
+    { url: `${BASE_URL}/hudson-valley/relocation-guide`, lastModified: parseDate(LAST_REVIEWED), changeFrequency: 'monthly' as const, priority: 0.9 },
+    ...publishedTowns.map((t) => ({
+      url: `${BASE_URL}/hudson-valley/${t.slug}`,
+      lastModified: parseDate(t.lastReviewed || LAST_REVIEWED),
+      changeFrequency: 'monthly' as const,
+      priority: 0.85,
+    })),
+    {
+      url: `${BASE_URL}/contact`,
+      lastModified: getFileModificationDate(path.join(process.cwd(), 'src/app/contact/page.tsx')),
+      changeFrequency: 'yearly' as const,
+      priority: 0.7,
+    },
+  ]
+
+  const allRoutes = [...mainNavRoutes, ...hvRoutes, ...blogRoutes, ...guideRoutes, ...utilityRoutes, ...legalRoutes]
 
   // De-dupe by URL (keep first occurrence for priority ordering)
   const uniqueRoutes = new Map<string, MetadataRoute.Sitemap[number]>()

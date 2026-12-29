@@ -120,11 +120,22 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      // Old Hudson Valley guide link sent in Instagram DMs (Sep-Oct 2026)
+      // Old Hudson Valley guide link sent in Instagram DMs (Sep-Oct 2026).
+      // Still points at realsaadtai.com, where the existing guide delivery runs.
+      // Pending approval: once the on-site guide form is confirmed to deliver the
+      // guide through GoHighLevel, change destination to
+      // "/hudson-valley/relocation-guide" and set permanent: true. Query strings
+      // (utm_*) are carried over automatically by Next.js redirects.
       {
         source: "/hv-guide",
         destination: "https://realsaadtai.com/",
         permanent: false,
+      },
+      // Short URL from the site architecture; /selling stays canonical (indexed)
+      {
+        source: "/sell",
+        destination: "/selling",
+        permanent: true,
       },
       // WordPress legacy redirects
       {
@@ -184,10 +195,10 @@ const nextConfig: NextConfig = {
         destination: "/listings",
         permanent: true,
       },
-      // Point straight at the final URL (/contact-us itself redirects to /), avoiding a two-hop chain
+      // Point straight at the final URL, avoiding a two-hop chain through /contact-us
       {
         source: "/property-inquiry-form",
-        destination: "/",
+        destination: "/contact",
         permanent: true,
       },
       {
@@ -253,7 +264,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/contact-us",
-        destination: "/",
+        destination: "/contact",
         permanent: true,
       },
       {

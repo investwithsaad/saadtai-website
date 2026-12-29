@@ -16,6 +16,7 @@ import { SchemaRenderer } from '@/components/SchemaRenderer'
 import { EventBanner } from '@/components/EventBanner'
 import { getInvestingGuides } from '@/lib/investing-guides-utils'
 import Link from 'next/link'
+import { ExperienceSwitch } from '@/components/hudson-valley/HvSections'
 import { createPageMetadata } from '@/lib/metadata-factory'
 import { BASE_URL } from '@/lib/metadata-factory'
 
@@ -71,8 +72,54 @@ export default function InvestmentPage() {
       {/* Hero Section */}
       <HeroStatic
         title="Master Multifamily Investing"
-        subtitle="Complete guides covering fundamentals, market analysis, cap rates, and location-specific opportunities in Capital Region NY, Jacksonville FL, and Kissimmee FL."
+        subtitle="Complete guides covering fundamentals, market analysis, cap rates, and location-specific opportunities in the Capital Region and Hudson Valley NY, Jacksonville FL, and Kissimmee FL."
       />
+
+
+      <div className="bg-white pt-6">
+        <ExperienceSwitch active="investment" />
+      </div>
+
+      {/* Hudson Valley investing */}
+      <Section background="white">
+        <Container>
+          <div id="hudson-valley" className="max-w-4xl mx-auto scroll-mt-24">
+            <Heading size="h2">Investing in the Hudson Valley</Heading>
+            <Text size="lg" className="text-gray-700">
+              Kingston and Poughkeepsie are the Hudson Valley&apos;s main small-multifamily markets, and both come with local tenant
+              rules that change how you underwrite rent growth. Kingston, the City and Town of Poughkeepsie, the Village of New Paltz
+              and Beacon are listed as having opted into New York&apos;s Good Cause Eviction law, which presumes a rent increase
+              above 5% plus CPI (capped at 10%) is unreasonable. Kingston also opted into rent stabilization (ETPA) in 2022 for
+              buildings with six or more units built before 1974.
+            </Text>
+            <div className="grid md:grid-cols-3 gap-6 mt-8">
+              <Link href="/investing/buying-apartment-buildings-upstate-ny">
+                <Card className="p-6 h-full hover:shadow-lg transition-all duration-300 group">
+                  <Heading size="h4" className="mb-2 group-hover:text-gold-500 transition-colors">Buying a 5–20 unit building</Heading>
+                  <Text className="text-gray-700 text-sm">Financing, valuation, Good Cause and Kingston ETPA, with sources and dates.</Text>
+                </Card>
+              </Link>
+              <Link href="/hudson-valley/kingston">
+                <Card className="p-6 h-full hover:shadow-lg transition-all duration-300 group">
+                  <Heading size="h4" className="mb-2 group-hover:text-gold-500 transition-colors">Kingston, NY</Heading>
+                  <Text className="text-gray-700 text-sm">Median sold price $425K, all home types (Redfin, three months ending Nov 2026). Neighborhoods and travel.</Text>
+                </Card>
+              </Link>
+              <Link href="/hudson-valley/poughkeepsie">
+                <Card className="p-6 h-full hover:shadow-lg transition-all duration-300 group">
+                  <Heading size="h4" className="mb-2 group-hover:text-gold-500 transition-colors">Poughkeepsie, NY</Heading>
+                  <Text className="text-gray-700 text-sm">Median sold price $425K, all home types (Redfin, three months ending Nov 2026), at the end of Metro-North.</Text>
+                </Card>
+              </Link>
+            </div>
+            <Text className="text-gray-600 text-sm mt-6">
+              Medians cover all home types, not multifamily alone; ask me for recent multifamily sales and rent comps for a specific
+              street. Tenant-law status changes, so confirm it for the exact address.{' '}
+              <Link href="/vip-investor-list" className="underline">Get Hudson Valley and Capital Region deals by email</Link>.
+            </Text>
+          </div>
+        </Container>
+      </Section>
 
       {/* Core Guides Section */}
       {coreGuides.length > 0 && (
