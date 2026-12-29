@@ -35,13 +35,17 @@ export const headerNavConfig: HeaderNavConfig = {
     },
     {
       type: 'link',
-      label: 'Hudson Valley',
-      href: '/hudson-valley'
-    },
-    {
-      type: 'link',
       label: 'About',
       href: '/about'
+    },
+    {
+      type: 'dropdown',
+      label: 'Markets',
+      basePath: '/hudson-valley',
+      items: [
+        { name: 'Hudson Valley', id: '/hudson-valley' },
+        { name: 'Capital Region', id: '/investing/best-multifamily-markets-2026' }
+      ]
     },
     {
       type: 'link',
