@@ -18,7 +18,7 @@ export const companyInfo = {
   description: "Invest with Saad specializes in strategic guidance for small multifamily investors in New York's Capital Region and Kissimmee, Florida. We help investors scale smarter, sell faster, and plan better exits through disciplined analysis, off-market deal sourcing, and responsive transaction management. With nearly five years of hands-on real estate experience and a background in technology and cybersecurity, we help you avoid costly mistakes and maximize your portfolio returns.",
 
   contact: {
-    phone: "+1 518-667-9351",
+    phone: "+1 518-948-2552",
     email: "saadtherealtor1@gmail.com",
     address: {
       street: "Albany to Schenectady Area",

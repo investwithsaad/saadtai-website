@@ -73,7 +73,7 @@ export const generateServiceSchema = (title: string, description: string) => ({
     "@type": "Organization",
     "name": "Saad Tai Realtor®",
     "url": `${BASE_URL}`,
-    "telephone": "+1-518-667-9351",
+    "telephone": "+1-518-948-2552",
     "email": "saadtherealtor1@gmail.com"
   },
   "areaServed": ["Albany, NY", "Schenectady, NY", "Kissimmee, FL"],
