@@ -46,9 +46,7 @@ export const getOrganizationSchema = (config?: {
     "Albany",
     "Schenectady",
     "Troy",
-    "Florida",
-    "Kissimmee",
-    "Osceola County"
+    "Hudson Valley"
   ],
   "founder": {
     "@type": "Person",
@@ -164,12 +162,12 @@ export const getIdentitySchemas = () => [
       { "@type": "City", "name": "Kingston, New York" },
       { "@type": "City", "name": "Albany, New York" },
       { "@type": "City", "name": "Schenectady, New York" },
-      { "@type": "City", "name": "Troy, New York" },
-      { "@type": "City", "name": "Kissimmee, Florida" }
+      { "@type": "City", "name": "Troy, New York" }
     ],
     "makesOffer": [
       { "@type": "Offer", "name": "Hudson Valley home buying and relocation", "url": `${BASE_URL}/hudson-valley` },
       { "@type": "Offer", "name": "Home selling", "url": `${BASE_URL}/selling` },
+      { "@type": "Offer", "name": "Home buying and selling in Florida (Florida license #SL3651394)", "areaServed": { "@type": "State", "name": "Florida" } },
       { "@type": "Offer", "name": "Multifamily investment guidance", "url": `${BASE_URL}/investing` }
     ],
     "sameAs": [

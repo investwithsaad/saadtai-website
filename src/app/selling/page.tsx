@@ -19,8 +19,8 @@ export function generateMetadata(): Metadata {
   const page: any = null
 
   return createPageMetadata({
-    title: page?.title || 'Sell Multifamily Property | Albany NY & Kissimmee FL | Saad Tai',
-    description: page?.description || 'Sell your multifamily property above asking in days. Strategic pricing, investor buyer outreach, and clean exits in Albany, Schenectady, Troy, and Kissimmee.',
+    title: page?.title || 'Sell Multifamily Property | Albany, Troy & Hudson Valley NY | Saad Tai',
+    description: page?.description || 'Sell your multifamily property with strategic pricing, investor buyer outreach, and clean exits in Albany, Schenectady, Troy and the Hudson Valley.',
     path: '/selling',
     ogImage: page?.ogImage?.asset?.url,
   })

@@ -128,6 +128,32 @@ const nextConfig: NextConfig = {
       // Old Hudson Valley guide link sent in Instagram DMs (Sep-Oct 2026).
       // Now goes to the on-site guide page, where the guide PDF is given after
       // the visitor's name and email are accepted. Query strings (utm_*) carry over.
+      // Florida investing content removed Dec 2026 (Saad now invests and advises in NY only)
+      {
+        source: "/investing/jacksonville-multifamily-investing",
+        destination: "/investing/best-multifamily-markets-2026",
+        permanent: true,
+      },
+      {
+        source: "/investing/kissimmee-multifamily-investment-guide",
+        destination: "/investing/best-multifamily-markets-2026",
+        permanent: true,
+      },
+      {
+        source: "/blog/capital-region-vs-jacksonville-multifamily",
+        destination: "/investing/best-multifamily-markets-2026",
+        permanent: true,
+      },
+      {
+        source: "/blog/epic-universe-kissimmee-real-estate-impact",
+        destination: "/blog",
+        permanent: true,
+      },
+      {
+        source: "/blog/kissimmee-long-term-vs-short-term-rental",
+        destination: "/blog",
+        permanent: true,
+      },
       {
         source: "/hv-guide",
         destination: "/hudson-valley/relocation-guide",

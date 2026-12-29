@@ -18,8 +18,8 @@ export function generateMetadata() {
   const page: any = null
 
   return createPageMetadata({
-    title: page?.title || 'Buy Multifamily Properties | Albany NY & Kissimmee FL | Saad Tai',
-    description: page?.description || 'Find multifamily deals that pencil in Albany, Schenectady, Troy NY and Kissimmee FL. Conservative underwriting, off-market sourcing, and expert deal analysis.',
+    title: page?.title || 'Buy Multifamily Properties | Albany, Troy & Hudson Valley NY | Saad Tai',
+    description: page?.description || 'Find multifamily deals that pencil in Albany, Schenectady, Troy and the Hudson Valley. Conservative underwriting, off-market sourcing, and expert deal analysis.',
     path: '/buying',
     ogImage: page?.ogImage?.asset?.url,
   })

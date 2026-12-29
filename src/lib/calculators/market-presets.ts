@@ -176,7 +176,6 @@ export function getAvailableMarkets(): Array<{ value: MarketRegion; label: strin
   return [
     { value: 'troy_ny', label: 'Troy, NY', description: '2-unit multifamily, $360k typical' },
     { value: 'buffalo_ny', label: 'Buffalo, NY', description: '2-unit multifamily, $280k typical' },
-    { value: 'florida', label: 'Florida', description: 'Multifamily, higher rent markets' },
     { value: 'custom', label: 'Custom', description: 'Enter your own numbers' },
   ]
 }

@@ -23,7 +23,7 @@ import { BASE_URL } from '@/lib/metadata-factory'
 export function generateMetadata(): Metadata {
   return createPageMetadata({
     title: 'Investment Guides for Multifamily Real Estate Investors | Saad Tai',
-    description: 'Investment guides covering multifamily basics, cap rates, and market-specific guides for Albany, Schenectady, Troy NY, Jacksonville FL, and Kissimmee FL.',
+    description: 'Investment guides covering multifamily basics, cap rates, and market-specific guides for Albany, Schenectady, Troy NY and the Hudson Valley, NY.',
     path: '/investing',
     ogImage: '/saad.png',
   })
@@ -37,7 +37,7 @@ export default function InvestmentPage() {
 
   // Separate guides by type
   const coreGuides = sortedGuides.filter(g => ['multifamily-investment-guide', 'cap-rate-guide', 'best-multifamily-markets-2026'].includes(g.id))
-  const locationGuides = sortedGuides.filter(g => ['albany-multifamily-investing', 'schenectady-multifamily-investing', 'troy-multifamily-investing', 'jacksonville-multifamily-investing', 'kissimmee-multifamily-investment-guide'].includes(g.id))
+  const locationGuides = sortedGuides.filter(g => ['albany-multifamily-investing', 'schenectady-multifamily-investing', 'troy-multifamily-investing'].includes(g.id))
   const howToGuides = sortedGuides.filter(g => ['1031-exchange-multifamily-strategy', 'evaluate-multifamily-deals-capital-region', 'cap-rate-vs-cash-flow', 'first-time-homebuyer', 'negative-cash-flow-warning-signs'].includes(g.id))
 
   // Collection schema
@@ -72,7 +72,7 @@ export default function InvestmentPage() {
       {/* Hero Section */}
       <HeroStatic
         title="Master Multifamily Investing"
-        subtitle="Complete guides covering fundamentals, market analysis, cap rates, and location-specific opportunities in the Capital Region and Hudson Valley NY, Jacksonville FL, and Kissimmee FL."
+        subtitle="Complete guides covering fundamentals, market analysis, cap rates, and location-specific opportunities in New York's Capital Region and Hudson Valley."
       />
 
 
@@ -165,7 +165,7 @@ export default function InvestmentPage() {
               <div className="max-w-3xl mx-auto text-center mb-12">
                 <Heading size="h2">Market-Specific Guides</Heading>
                 <Text size="lg" className="text-gray-700">
-                  Deep dives into Albany, Schenectady, Troy, Jacksonville, and Kissimmee markets with specific data and investment frameworks.
+                  Deep dives into the Albany, Schenectady and Troy markets with specific data and investment frameworks.
                 </Text>
               </div>
             </FadeIn>
