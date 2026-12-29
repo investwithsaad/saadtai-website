@@ -70,6 +70,7 @@ export function HomePathways() {
 
         <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm" style={{ color: hvColors.inkSoft }}>
           <li><Link href={HV.guideHref} className="underline" style={{ color: hvColors.moss }}>Free Hudson Valley relocation guide</Link></li>
+          <li><Link href="/capital-region" className="underline" style={{ color: hvColors.moss }}>Albany, Schenectady &amp; Troy</Link></li>
           <li><Link href="/selling" className="underline" style={{ color: hvColors.moss }}>Selling a home</Link></li>
           <li><Link href="/contact" className="underline" style={{ color: hvColors.moss }}>Contact</Link></li>
           <li>Call or text <a href={HV.phoneHref} className="underline">{HV.phone}</a></li>

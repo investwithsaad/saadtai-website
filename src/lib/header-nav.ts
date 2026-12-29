@@ -44,7 +44,7 @@ export const headerNavConfig: HeaderNavConfig = {
       basePath: '/hudson-valley',
       items: [
         { name: 'Hudson Valley', id: '/hudson-valley' },
-        { name: 'Capital Region', id: '/investing/best-multifamily-markets-2026' }
+        { name: 'Capital Region', id: '/capital-region' }
       ]
     },
     {

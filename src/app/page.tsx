@@ -21,9 +21,9 @@ import { testimonials } from '@/data/testimonials'
 export async function generateMetadata() {
   return createPageMetadata({
     // Previous (for rollback): 'Multifamily Investment Advisor | Albany NY & Kissimmee FL | Saad Tai'
-    title: 'Saad Tai | Hudson Valley Homes & Upstate NY Investing',
+    title: 'Saad Tai | Hudson Valley Homes & Albany Multifamily Investing',
     description:
-      'Hudson Valley homes and relocation from NYC, plus multifamily investing in Albany, Schenectady, Troy and Kingston. Saad Tai, Real Broker NY LLC.',
+      'Hudson Valley homes and relocation from NYC, plus multifamily investing and home sales in Albany, Schenectady and Troy. Saad Tai, Real Broker NY LLC.',
     path: '/',
     ogImage: `${BASE_URL}/images/hudson-valley/rhinebeck-ferncliff.webp`,
   })
@@ -142,6 +142,7 @@ export default function Home() {
             </p>
             <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
               <li><Link href="/investing" className="underline">Investor guides</Link></li>
+              <li><Link href="/capital-region" className="underline">Capital Region overview</Link></li>
               <li><Link href="/investing#hudson-valley" className="underline">Hudson Valley investing</Link></li>
               <li><Link href="/calculator" className="underline">Deal calculator</Link></li>
               <li><Link href="/vip-investor-list" className="underline">Investor deal list</Link></li>

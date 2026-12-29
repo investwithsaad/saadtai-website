@@ -57,11 +57,14 @@ export function Footer({ recentPosts, allGuides }: FooterProps) {
               <div className="space-y-3 text-sm">
                 <FooterLink href="/">Home</FooterLink>
                 <FooterLink href="/about">About</FooterLink>
+                <FooterLink href="/hudson-valley">Hudson Valley</FooterLink>
+                <FooterLink href="/capital-region">Capital Region</FooterLink>
                 <FooterLink href="/buying">For Buyers</FooterLink>
                 <FooterLink href="/selling">For Sellers</FooterLink>
                 <FooterLink href="/vip-investor-list">VIP Investor List</FooterLink>
                 <FooterLink href="/calculator">Calculator</FooterLink>
                 <FooterLink href="/faq">FAQ</FooterLink>
+                <FooterLink href="/contact">Contact</FooterLink>
               </div>
             </div>
 

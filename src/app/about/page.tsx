@@ -146,7 +146,7 @@ export default function AboutPage() {
         <div className="space-y-4 text-lg leading-relaxed" style={{ color: hvColors.inkSoft }}>
           <p>
             Before the Hudson Valley, most of my work was with small multifamily investors in the Capital Region: Albany, Schenectady
-            and Troy. I still do that work, and it now includes Kingston and Poughkeepsie.
+            and Troy (I grew up in Albany). I still do that work, and it now includes Kingston and Poughkeepsie. See my <Link href="/capital-region" className="underline" style={{ color: hvColors.moss }}>Capital Region guide</Link>.
           </p>
           <p>
             I&apos;ve been in real estate for nearly five years, and I came to it from technology and cybersecurity. That background

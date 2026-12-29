@@ -7,6 +7,25 @@ import { HV, hvColors } from './hv-constants'
 
 type Step = 'guide' | 'sending' | 'profile' | 'sendingProfile' | 'done' | 'error'
 
+export type GuideMarket = 'hudson-valley' | 'capital-region'
+
+const MARKET_CONFIG: Record<GuideMarket, { pdf: string; pdfLabel: string; towns: string[]; budgets: string[]; uses: string[] }> = {
+  'hudson-valley': {
+    pdf: HV.guidePdf,
+    pdfLabel: 'Download the guide (PDF, 17 pages)',
+    towns: ['Kingston', 'Saugerties', 'Woodstock', 'Rhinebeck', 'Poughkeepsie', 'Beacon', 'Cold Spring', 'New Paltz', 'Not sure yet'],
+    budgets: ['Under $450K', '$450K to $600K', '$600K to $800K', '$800K to $1.3M', 'Over $1.3M'],
+    uses: ['Primary residence', 'Weekend or second home', 'Weekends now, full time later'],
+  },
+  'capital-region': {
+    pdf: '/guides/capital-region-relocation-guide.pdf',
+    pdfLabel: 'Download the Capital Region guide (PDF)',
+    towns: ['Albany', 'Schenectady', 'Troy', 'Saratoga Springs', 'Niskayuna', 'Bethlehem / Delmar', 'Clifton Park', 'Not sure yet'],
+    budgets: ['Under $250K', '$250K to $350K', '$350K to $500K', '$500K to $750K', 'Over $750K'],
+    uses: ['Primary residence', 'Rental or investment property', 'Both: live in one unit, rent the others'],
+  },
+}
+
 const inputClass =
   'w-full rounded-md border bg-white px-4 py-3 text-base text-[#2a2a27] placeholder:text-[#8a867c] focus:outline-none focus:ring-2 focus:ring-[#4c5a45]'
 
@@ -15,7 +34,8 @@ const inputClass =
  * Step 1 asks only for first name and email (phone optional). Step 2 is optional
  * and updates the same CRM contact, matched by email.
  */
-export function HvGuideForm({ variant = 'guide', id }: { variant?: 'guide' | 'consultation'; id?: string }) {
+export function HvGuideForm({ variant = 'guide', id, market = 'hudson-valley' }: { variant?: 'guide' | 'consultation'; id?: string; market?: GuideMarket }) {
+  const cfg = MARKET_CONFIG[market]
   const [step, setStep] = useState<Step>('guide')
   const [error, setError] = useState('')
   const contact = useRef<{ firstname: string; email: string; phone?: string }>({ firstname: '', email: '' })
@@ -48,6 +68,7 @@ export function HvGuideForm({ variant = 'guide', id }: { variant?: 'guide' | 'co
         comments: String(fd.get('comments') || '') || undefined,
         company_website: fd.get('company_website') || undefined,
         businessLine: 'residential',
+        market,
         attribution: getLeadAttribution(fd.get('heardAbout')),
       })
       trackEvent(variant === 'consultation' ? 'hv_consultation_requested' : 'hv_guide_requested', { location: id || variant })
@@ -74,6 +95,7 @@ export function HvGuideForm({ variant = 'guide', id }: { variant?: 'guide' | 'co
         preferredTowns: towns || undefined,
         propertyPreferences: String(fd.get('propertyPreferences') || '') || undefined,
         businessLine: 'residential',
+        market,
         attribution: getLeadAttribution(null),
       })
       trackEvent('hv_profile_completed', { location: id || variant })
@@ -114,7 +136,7 @@ export function HvGuideForm({ variant = 'guide', id }: { variant?: 'guide' | 'co
         <p className="font-serif text-2xl" style={{ color: hvColors.ink }}>
           Thanks, {contact.current.firstname || 'got it'}. {variant === 'consultation' ? "I'll be in touch to set a time." : "Here's your guide."}
         </p>
-        {variant !== 'consultation' && <GuideDownload location={id || variant} />}
+        {variant !== 'consultation' && <GuideDownload location={id || variant} href={cfg.pdf} label={cfg.pdfLabel} />}
         <p className="mt-2" style={{ color: hvColors.inkSoft }}>
           Optional: four quick answers help me send towns and homes that fit. Skip anything you&apos;re unsure of.
         </p>
@@ -133,20 +155,18 @@ export function HvGuideForm({ variant = 'guide', id }: { variant?: 'guide' | 'co
             <span className="mb-1 block text-sm font-medium">Approximate budget</span>
             <select name="budget" className={inputClass} style={{ borderColor: hvColors.line }} defaultValue="">
               <option value="">Choose one</option>
-              <option>Under $450K</option>
-              <option>$450K to $600K</option>
-              <option>$600K to $800K</option>
-              <option>$800K to $1.3M</option>
-              <option>Over $1.3M</option>
+              {cfg.budgets.map((b) => (
+                <option key={b}>{b}</option>
+              ))}
             </select>
           </label>
           <label className="block">
             <span className="mb-1 block text-sm font-medium">How will you use it?</span>
             <select name="homeUse" className={inputClass} style={{ borderColor: hvColors.line }} defaultValue="">
               <option value="">Choose one</option>
-              <option>Primary residence</option>
-              <option>Weekend or second home</option>
-              <option>Weekends now, full time later</option>
+              {cfg.uses.map((u) => (
+                <option key={u}>{u}</option>
+              ))}
             </select>
           </label>
           <label className="block">
@@ -157,7 +177,7 @@ export function HvGuideForm({ variant = 'guide', id }: { variant?: 'guide' | 'co
         <fieldset className="mt-5">
           <legend className="mb-2 text-sm font-medium">Towns you&apos;re curious about</legend>
           <div className="flex flex-wrap gap-2">
-            {['Kingston', 'Saugerties', 'Woodstock', 'Rhinebeck', 'Poughkeepsie', 'Beacon', 'Cold Spring', 'New Paltz', 'Not sure yet'].map((t) => (
+            {cfg.towns.map((t) => (
               <label key={t} className="flex cursor-pointer items-center gap-2 rounded-full border px-3 py-1.5 text-sm" style={{ borderColor: hvColors.line }}>
                 <input type="checkbox" name="towns" value={t} /> {t}
               </label>
@@ -183,7 +203,7 @@ export function HvGuideForm({ variant = 'guide', id }: { variant?: 'guide' | 'co
           You&apos;re all set.
         </p>
         {error && <p className="mt-2 text-sm" style={{ color: hvColors.clay }}>{error}</p>}
-        {variant !== 'consultation' && <GuideDownload location={id || variant} />}
+        {variant !== 'consultation' && <GuideDownload location={id || variant} href={cfg.pdf} label={cfg.pdfLabel} />}
         <p className="mt-3" style={{ color: hvColors.inkSoft }}>
           Want a guide built around you? My{' '}
           <a href={HV.questionnaireUrl} className="underline" target="_blank" rel="noopener noreferrer">
@@ -257,17 +277,17 @@ export function HvGuideForm({ variant = 'guide', id }: { variant?: 'guide' | 'co
   )
 }
 
-function GuideDownload({ location }: { location: string }) {
+function GuideDownload({ location, href, label }: { location: string; href: string; label: string }) {
   return (
     <a
-      href={HV.guidePdf}
+      href={href}
       target="_blank"
       rel="noopener"
       onClick={() => trackEvent('hv_guide_downloaded', { location })}
       className="mt-4 inline-flex items-center gap-2 rounded-md px-5 py-3 font-medium text-white"
       style={{ background: hvColors.clay }}
     >
-      Download the guide (PDF, 17 pages)
+      {label}
     </a>
   )
 }

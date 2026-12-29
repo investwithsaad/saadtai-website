@@ -75,6 +75,7 @@ export async function POST(request: Request) {
     const notes = buildNotesFromFormData(formType, data)
 
     const businessLine = getBusinessLine(formType, data)
+    const market: string = data.market === 'capital-region' ? 'capital-region' : 'hudson-valley'
     const result = await deliverLead({
       firstName,
       lastName,
@@ -82,15 +83,16 @@ export async function POST(request: Request) {
       phone: data.phone,
       businessLine,
       formType,
-      source: getSourceForFormType(formType),
+      source: forMarket(getSourceForFormType(formType), market),
       notes,
       tags: [
-        ...getTagsForFormType(formType),
+        ...getTagsForFormType(formType).map((t) => forMarket(t, market)),
         `line-${businessLine}`,
         ...getAttributionTags(data.attribution),
       ],
       fields: {
-        guide_requested: formType === 'hv_guide_request' ? 'hudson-valley-relocation-guide' : undefined,
+        guide_requested: formType === 'hv_guide_request' ? `${market}-relocation-guide` : undefined,
+        market: formType.startsWith('hv_') ? market : undefined,
         consultation_requested: formType === 'hv_consultation' ? 'yes' : undefined,
         purchase_timeline: data.timeline,
         budget: data.budget,
@@ -158,7 +160,7 @@ function buildNotesFromFormData(formType: string, data: Record<string, any>): st
   if (data.preferredTowns) parts.push(`Preferred towns: ${data.preferredTowns}`)
   if (data.homeUse) parts.push(`Home use: ${data.homeUse}`)
   if (data.propertyPreferences) parts.push(`Property preferences: ${data.propertyPreferences}`)
-  if (formType === 'hv_guide_request') parts.push('Requested: Hudson Valley relocation guide')
+  if (formType === 'hv_guide_request') parts.push(data.market === 'capital-region' ? 'Requested: Capital Region relocation guide' : 'Requested: Hudson Valley relocation guide')
   if (formType === 'hv_consultation') parts.push('Requested: buyer consultation')
 
   // Timestamp if provided
@@ -180,6 +182,15 @@ function buildNotesFromFormData(formType: string, data: Record<string, any>): st
   }
 
   return parts.join('\n')
+}
+
+/**
+ * The hv_* forms also serve the Capital Region page. For those leads, swap the
+ * Hudson Valley source and tags for Capital Region ones so the CRM can tell them apart.
+ */
+function forMarket(value: string, market: string): string {
+  if (market !== 'capital-region') return value
+  return value.replace('hudson-valley', 'capital-region').replace(/^hv-/, 'cr-').replace('website_hv_', 'website_cr_')
 }
 
 /**

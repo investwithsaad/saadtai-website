@@ -83,6 +83,11 @@ export default function InvestmentPage() {
       {/* Hudson Valley investing */}
       <Section background="white">
         <Container>
+          <p className="max-w-4xl mx-auto mb-10 text-gray-700">
+            Investing in Albany, Schenectady or Troy? Start with the{' '}
+            <Link href="/capital-region" className="underline text-slate-900">Capital Region overview</Link>: how the three cities
+            compare, current median prices, and links to each city&apos;s investing guide.
+          </p>
           <div id="hudson-valley" className="max-w-4xl mx-auto scroll-mt-24">
             <Heading size="h2">Investing in the Hudson Valley</Heading>
             <Text size="lg" className="text-gray-700">

@@ -96,6 +96,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.85,
     })),
     {
+      url: `${BASE_URL}/capital-region`,
+      lastModified: parseDate('2026-12-29'),
+      changeFrequency: 'monthly' as const,
+      priority: 0.9,
+    },
+    {
       url: `${BASE_URL}/contact`,
       lastModified: getFileModificationDate(path.join(process.cwd(), 'src/app/contact/page.tsx')),
       changeFrequency: 'yearly' as const,
