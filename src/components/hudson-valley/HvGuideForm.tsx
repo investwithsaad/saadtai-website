@@ -112,8 +112,9 @@ export function HvGuideForm({ variant = 'guide', id }: { variant?: 'guide' | 'co
     return (
       <form onSubmit={onProfile} className={box} style={boxStyle} id={id} aria-live="polite">
         <p className="font-serif text-2xl" style={{ color: hvColors.ink }}>
-          Thanks, {contact.current.firstname || 'got it'}. {variant === 'consultation' ? "I'll be in touch to set a time." : 'Your guide is on its way.'}
+          Thanks, {contact.current.firstname || 'got it'}. {variant === 'consultation' ? "I'll be in touch to set a time." : "Here's your guide."}
         </p>
+        {variant !== 'consultation' && <GuideDownload location={id || variant} />}
         <p className="mt-2" style={{ color: hvColors.inkSoft }}>
           Optional: four quick answers help me send towns and homes that fit. Skip anything you&apos;re unsure of.
         </p>
@@ -182,6 +183,7 @@ export function HvGuideForm({ variant = 'guide', id }: { variant?: 'guide' | 'co
           You&apos;re all set.
         </p>
         {error && <p className="mt-2 text-sm" style={{ color: hvColors.clay }}>{error}</p>}
+        {variant !== 'consultation' && <GuideDownload location={id || variant} />}
         <p className="mt-3" style={{ color: hvColors.inkSoft }}>
           Want a guide built around you? My{' '}
           <a href={HV.questionnaireUrl} className="underline" target="_blank" rel="noopener noreferrer">
@@ -245,12 +247,27 @@ export function HvGuideForm({ variant = 'guide', id }: { variant?: 'guide' | 'co
         {busy ? 'Sending…' : variant === 'consultation' ? 'Request a consultation' : 'Send me the free guide'}
       </button>
       <p className="mt-3 text-xs leading-relaxed" style={{ color: hvColors.inkSoft }}>
-        I&apos;ll email you the guide and may follow up about your search. No spam, and you can unsubscribe anytime. See the{' '}
+        You&apos;ll get the guide right away, and I may follow up about your search. No spam, and you can unsubscribe anytime. See the{' '}
         <a href="/privacy-policy" className="underline">
           privacy policy
         </a>
         .
       </p>
     </form>
+  )
+}
+
+function GuideDownload({ location }: { location: string }) {
+  return (
+    <a
+      href={HV.guidePdf}
+      target="_blank"
+      rel="noopener"
+      onClick={() => trackEvent('hv_guide_downloaded', { location })}
+      className="mt-4 inline-flex items-center gap-2 rounded-md px-5 py-3 font-medium text-white"
+      style={{ background: hvColors.clay }}
+    >
+      Download the guide (PDF, 17 pages)
+    </a>
   )
 }

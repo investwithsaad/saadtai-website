@@ -13,6 +13,8 @@ export const HV = {
   questionnaireUrl: 'https://form.jotform.com/263337912652157',
   consultationHref: '/contact?topic=hudson-valley-consultation#contact-form',
   guideHref: '/hudson-valley/relocation-guide',
+  /** Saad's existing guide (17 pages, Dec 2026), shown after the lead is accepted */
+  guidePdf: '/guides/find-your-hudson-valley-town.pdf',
   /** Google rating as stated in Saad's guide; update the date whenever the number changes */
   googleRating: { stars: '4.9', count: 19, asOf: 'December 23, 2026' },
 } as const

@@ -88,6 +88,11 @@ const nextConfig: NextConfig = {
           
         ],
       },
+      // The guide PDF is for people who asked for it: keep it out of search results
+      {
+        source: '/guides/:file*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+      },
       // Static asset caching
       {
         source: '/:all*(svg|jpg|jpeg|png|webp|avif|gif|ico)',
@@ -121,14 +126,12 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       // Old Hudson Valley guide link sent in Instagram DMs (Sep-Oct 2026).
-      // Still points at realsaadtai.com, where the existing guide delivery runs.
-      // Pending approval: once the on-site guide form is confirmed to deliver the
-      // guide through GoHighLevel, change destination to
-      // "/hudson-valley/relocation-guide" and set permanent: true. Query strings
-      // (utm_*) are carried over automatically by Next.js redirects.
+      // Now goes to the on-site guide page, where the guide PDF is given after
+      // the visitor's name and email are accepted. Query strings (utm_*) carry over.
       {
         source: "/hv-guide",
-        destination: "https://realsaadtai.com/",
+        destination: "/hudson-valley/relocation-guide",
+        // Temporary until the live site is verified; switch to permanent after launch
         permanent: false,
       },
       // Short URL from the site architecture; /selling stays canonical (indexed)
