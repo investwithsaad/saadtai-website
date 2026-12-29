@@ -243,6 +243,7 @@ export default function CapitalRegionPage() {
             </p>
           </div>
           <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+            <li><Link href="/capital-region/investing" className="underline" style={{ color: hvColors.moss }}>Investing in the Capital Region</Link></li>
             <li><Link href="/investing/best-multifamily-markets-2026" className="underline" style={{ color: hvColors.moss }}>Albany vs Schenectady vs Troy for investors</Link></li>
             <li><Link href="/investing/cap-rate-guide" className="underline" style={{ color: hvColors.moss }}>Cap rate guide</Link></li>
             <li><Link href="/calculator" className="underline" style={{ color: hvColors.moss }}>Deal calculator</Link></li>

@@ -142,7 +142,7 @@ export default function Home() {
             </p>
             <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
               <li><Link href="/investing" className="underline">Investor guides</Link></li>
-              <li><Link href="/capital-region" className="underline">Capital Region overview</Link></li>
+              <li><Link href="/capital-region/investing" className="underline">Capital Region investing</Link></li>
               <li><Link href="/investing#hudson-valley" className="underline">Hudson Valley investing</Link></li>
               <li><Link href="/calculator" className="underline">Deal calculator</Link></li>
               <li><Link href="/vip-investor-list" className="underline">Investor deal list</Link></li>

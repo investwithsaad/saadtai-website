@@ -58,19 +58,20 @@ export const headerNavConfig: HeaderNavConfig = {
       href: '/selling'
     },
     {
-      type: 'link',
+      type: 'dropdown',
       label: 'Investing',
-      href: '/investing'
+      basePath: '/investing',
+      items: [
+        { name: 'Capital Region', id: '/capital-region/investing' },
+        { name: 'Hudson Valley', id: '/investing#hudson-valley' },
+        { name: 'All investor guides', id: '/investing' },
+        { name: 'VIP Investor List', id: '/vip-investor-list' }
+      ]
     },
     {
       type: 'link',
       label: 'Listings',
       href: '/listings'
-    },
-    {
-      type: 'link',
-      label: 'VIP Investor List',
-      href: '/vip-investor-list'
     }
   ]
 }
