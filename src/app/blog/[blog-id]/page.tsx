@@ -338,7 +338,7 @@ export default async function BlogPost({ params }: Props) {
         subtitle={blogPost.subtitle}
         date={formattedDate}
         author={blogPost.author}
-        authorTitle="Real Estate Investor | NY License #10401373295 | FL License #SL3651394"
+        authorTitle="Real Estate Investor | NY License #10401373295"
         authorPhoto={blogPost.authorImage}
         category={blogPost.category}
       />
@@ -370,12 +370,11 @@ export default async function BlogPost({ params }: Props) {
               <Heading size="h2" className="mb-2">About Saad Tai</Heading>
               <Text className="text-slate-700 mb-4">
                 Saad Tai is a multifamily investor and advisor serving the Capital Region (Albany, Schenectady, Troy)
-                and Kissimmee, FL. He specializes in underwriting accuracy, pricing strategy, and clean exits for
+                and the Hudson Valley. He specializes in underwriting accuracy, pricing strategy, and clean exits for
                 small multifamily owners and investors.
               </Text>
               <ul className="space-y-2 text-slate-700">
                 <li><strong>NY License:</strong> #10401373295</li>
-                <li><strong>FL License:</strong> #SL3651394</li>
               </ul>
             </div>
           </div>

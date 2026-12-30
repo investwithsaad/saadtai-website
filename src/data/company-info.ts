@@ -3,7 +3,7 @@
  *
  * Master information hub for the investment advisory business
  * Focus: Multifamily property investing & portfolio strategy
- * Locations: Albany/Schenectady, NY area (Capital Region) & Kissimmee, FL
+ * Investing: Capital Region & Hudson Valley, NY. Florida license used for home buying/selling only.
  * Licenses: NY #10401373295 | FL #SL3651394
  */
 
@@ -15,10 +15,10 @@ export const companyInfo = {
   name: "Invest with Saad",
   tagline: "Multifamily Investment Advisor & Portfolio Strategy Guide",
 
-  description: "Invest with Saad specializes in strategic guidance for small multifamily investors in New York's Capital Region and Kissimmee, Florida. We help investors scale smarter, sell faster, and plan better exits through disciplined analysis, off-market deal sourcing, and responsive transaction management. With nearly five years of hands-on real estate experience and a background in technology and cybersecurity, we help you avoid costly mistakes and maximize your portfolio returns.",
+  description: "Invest with Saad specializes in strategic guidance for small multifamily investors in New York's Capital Region and Hudson Valley. We help investors scale smarter, sell faster, and plan better exits through disciplined analysis, off-market deal sourcing, and responsive transaction management. With nearly five years of hands-on real estate experience and a background in technology and cybersecurity, we help you avoid costly mistakes and maximize your portfolio returns.",
 
   contact: {
-    phone: "+1 518-667-9351",
+    phone: "+1 518-948-2552",
     email: "saadtherealtor1@gmail.com",
     address: {
       street: "Albany to Schenectady Area",
@@ -44,8 +44,8 @@ export const companyInfo = {
       stateCode: "FL",
       number: "SL3651394",
       title: "Realtor®",
-      primaryMarket: "Kissimmee",
-      cities: ["Kissimmee", "Osceola County"]
+      primaryMarket: "Home buying and selling",
+      cities: []
     }
   ],
   // Keep legacy field for backwards compatibility
@@ -56,7 +56,7 @@ export const companyInfo = {
 
   // Company metrics
   metrics: {
-    areaServed: "NY Capital Region & Kissimmee, FL",
+    areaServed: "NY Capital Region & Hudson Valley",
     yearInBusiness: "Active",
     repeatClientRate: "95%+",
     clientSatisfaction: "Highly recommended by clients"
@@ -98,7 +98,7 @@ export const coreValues = [
   {
     acronym: "T",
     value: "Territory Knowledge",
-    description: "I've walked, shown, or knocked on just about every street from Albany to Schenectady and throughout Kissimmee, FL. That boots-on-the-ground insight in both markets helps you price right and spot hidden value."
+    description: "I've walked, shown, or knocked on just about every street from Albany to Schenectady, and I live in the Hudson Valley. That boots-on-the-ground insight helps you price right and spot hidden value."
   },
   {
     acronym: "R",

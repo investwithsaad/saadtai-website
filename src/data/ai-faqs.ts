@@ -13,10 +13,6 @@ export const homeFaqs: FAQItem[] = [
     a: 'Start with verified rent rolls and actual expenses—not pro forma. Calculate NOI (net operating income), then divide by purchase price for your cap rate. Stress-test with a 10% vacancy rate and 5% rent decline. In the Capital Region, expect expense ratios around 35-40% of gross rent for 2-4 units.'
   },
   {
-    q: 'Is Kissimmee FL a good market for multifamily investing in 2026?',
-    a: 'Kissimmee benefits from strong tourism-driven demand (Disney, Universal\'s Epic Universe opened May 2025), a growing population of ~485,000 in Osceola County, and 300+ STR-zoned communities. Insurance rates are trending down for 2026 (State Farm -10%, Heritage -7%). The market suits investors targeting both long-term rentals and short-term vacation rentals.'
-  },
-  {
     q: 'What is the difference between cap rate and cash-on-cash return?',
     a: 'Cap rate measures property-level yield: NOI divided by purchase price, ignoring financing. Cash-on-cash return measures your actual return on invested capital: annual pre-tax cash flow divided by total cash invested (down payment + closing costs). A property can have a 7.5% cap rate but a 12% cash-on-cash return with leverage.'
   },
@@ -26,7 +22,7 @@ export const homeFaqs: FAQItem[] = [
   },
   {
     q: 'What markets does Saad Tai serve?',
-    a: 'Saad Tai is licensed in New York (License #10401373295) and Florida (License #SL3651394). Primary markets include Albany, Schenectady, and Troy in New York\'s Capital Region, plus Kissimmee in Osceola County, Florida. Specialization is 2-4 unit multifamily properties for investors.'
+    a: 'Saad Tai is licensed in New York (License #10401373295). For investors, he focuses on 2-4 unit and small apartment properties in Albany, Schenectady and Troy, and in Kingston and Poughkeepsie in the Hudson Valley. He also helps people buy homes in the Hudson Valley, and holds a Florida license (#SL3651394) for home buyers and sellers there.'
   },
   {
     q: 'Do you work with first-time multifamily investors?',
@@ -53,7 +49,7 @@ export const blogIndexFaqs: FAQItem[] = [
   },
   {
     q: 'Are the blog posts location-specific?',
-    a: 'Many examples reference the Capital Region and Kissimmee, but the frameworks apply to most U.S. markets.'
+    a: 'Many examples reference the Capital Region and Hudson Valley, but the frameworks apply to most U.S. markets.'
   }
 ]
 

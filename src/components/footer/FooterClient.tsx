@@ -2,48 +2,41 @@
 
 import Image from 'next/image'
 import { useState } from 'react'
-import { Button } from '../ui'
 import { LeadFormModal } from '../LeadFormModal'
 import { trackEvent } from '@/lib/tracking'
 
+/**
+ * Footer contact badge. Previously an image with an out-of-date phone number baked in;
+ * now plain text so the details stay correct and readable by search engines.
+ */
 export function FooterClient() {
-  const [isHoveringBadge, setIsHoveringBadge] = useState(false)
   const [isModalOpen, setIsModalOpen] = useState(false)
 
   return (
     <>
-      <div
-        className="relative p-4"
-        onMouseEnter={() => setIsHoveringBadge(true)}
-        onMouseLeave={() => setIsHoveringBadge(false)}
-      >
-        <Image
-          src="/saadlicenced image.png"
-          alt="Saad Tai licensed real estate professional - New York multifamily investment specialist"
-          width={750}
-          height={550}
-          className="h-auto cursor-pointer transition-all"
-          style={isHoveringBadge ? { filter: 'blur(2px)' } : {}}
-        />
-
-        {isHoveringBadge && (
-          <div className="absolute inset-0 flex items-center justify-center gap-6 p-4 rounded animate-fadeIn">
-            <Button
-              variant="secondary"
-              onClick={() => {
-                trackEvent('cta_clicked', { location: 'footer_badge', label: 'Contact Us' })
-                setIsModalOpen(true)
-              }}
-            >
-              Contact
-            </Button>
-            <a href="mailto:saadtherealtor1@gmail.com">
-              <Button variant="secondary">
-                Email
-              </Button>
-            </a>
-          </div>
-        )}
+      <div className="flex w-full max-w-3xl flex-col items-center gap-6 rounded-xl bg-white/5 p-6 ring-1 ring-white/15 sm:flex-row">
+        <div className="relative h-24 w-24 flex-shrink-0 overflow-hidden rounded-full ring-2 ring-white/30">
+          <Image src="/saad.png" alt="Saad Tai" fill sizes="96px" className="object-cover" />
+        </div>
+        <div className="flex-1 text-center sm:text-left">
+          <p className="font-serif text-2xl text-white">Saad Tai</p>
+          <p className="text-sm text-white/80">Licensed Real Estate Salesperson, Real Broker NY LLC</p>
+          <p className="mt-2 text-sm text-white/90">
+            <a href="tel:+15189482552" className="underline-offset-2 hover:underline">(518) 948-2552</a>
+            <span className="mx-2 text-white/40">|</span>
+            <a href="mailto:saadtherealtor1@gmail.com" className="underline-offset-2 hover:underline">saadtherealtor1@gmail.com</a>
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => {
+            trackEvent('cta_clicked', { location: 'footer_badge', label: 'Contact Us' })
+            setIsModalOpen(true)
+          }}
+          className="rounded-md bg-white px-5 py-3 text-sm font-semibold text-slate-900 hover:bg-white/90"
+        >
+          Contact Saad
+        </button>
       </div>
 
       <LeadFormModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />

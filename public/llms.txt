@@ -1,6 +1,6 @@
-# Saad Tai | Multifamily & Investment Property Realtor (https://www.saadtherealtor.com)
+# Saad Tai | Hudson Valley Homes & Upstate NY Investment Property (https://www.saadtherealtor.com)
 
-> Saad Tai is a licensed real estate salesperson with Real Broker NY LLC who works with buyers and sellers of 2–4 unit, small apartment (5–20 unit) and mixed-use investment properties in New York's Capital Region (Albany, Schenectady, Troy, Cohoes) and Hudson Valley (Kingston, New Paltz, Poughkeepsie), and in Kissimmee, Florida. This site publishes deal-analysis education, market guides and selling resources for rental-property investors.
+> Saad Tai is a licensed real estate salesperson with Real Broker NY LLC. He helps people move from New York City to the Hudson Valley and buy primary or weekend homes there (Kingston, Saugerties, Woodstock, Rhinebeck, Poughkeepsie, Beacon, Cold Spring), and he works with buyers and sellers of 2–4 unit, small apartment (5–20 unit) and mixed-use investment properties in New York's Capital Region (Albany, Schenectady, Troy, Cohoes) and Hudson Valley (Kingston, New Paltz, Poughkeepsie). He is also licensed in Florida for home buying and selling there. This site publishes Hudson Valley town guides with dated, sourced market data, plus deal-analysis education, market guides and selling resources for rental-property investors.
 
 ## Key pages
 - [/](https://www.saadtherealtor.com/): Home: who Saad works with and how to book a consultation
@@ -14,17 +14,32 @@
 - [/faq](https://www.saadtherealtor.com/faq): Investor FAQs
 - [/vip-investor-list](https://www.saadtherealtor.com/vip-investor-list): Off-market deal list sign-up
 
+## Hudson Valley homes and relocation
+- [/hudson-valley](https://www.saadtherealtor.com/hudson-valley): Hudson Valley overview: towns by lifestyle (train access, walkable, land, water, historic), what each budget buys, and weekend-home questions. Median prices are Redfin, three months ending November 2026.
+- [/hudson-valley/relocation-guide](https://www.saadtherealtor.com/hudson-valley/relocation-guide): Free guide "Find Your Hudson Valley Town" (email required); all town pages below are free to read without it.
+- [Living in Kingston, NY](https://www.saadtherealtor.com/hudson-valley/kingston): Kingston town guide: prices, NYC travel by car and transit, trade-offs, ownership costs and FAQs.
+- [Living in Saugerties, NY](https://www.saadtherealtor.com/hudson-valley/saugerties): Saugerties town guide: prices, NYC travel by car and transit, trade-offs, ownership costs and FAQs.
+- [Living in Woodstock, NY](https://www.saadtherealtor.com/hudson-valley/woodstock): Woodstock town guide: prices, NYC travel by car and transit, trade-offs, ownership costs and FAQs.
+- [Living in Rhinebeck, NY](https://www.saadtherealtor.com/hudson-valley/rhinebeck): Rhinebeck town guide: prices, NYC travel by car and transit, trade-offs, ownership costs and FAQs.
+- [Living in Poughkeepsie, NY](https://www.saadtherealtor.com/hudson-valley/poughkeepsie): Poughkeepsie town guide: prices, NYC travel by car and transit, trade-offs, ownership costs and FAQs.
+- [Living in Beacon, NY](https://www.saadtherealtor.com/hudson-valley/beacon): Beacon town guide: prices, NYC travel by car and transit, trade-offs, ownership costs and FAQs.
+- [Living in Cold Spring, NY](https://www.saadtherealtor.com/hudson-valley/cold-spring): Cold Spring town guide: prices, NYC travel by car and transit, trade-offs, ownership costs and FAQs.
+- [/contact](https://www.saadtherealtor.com/contact): Contact Saad Tai
+
+## Capital Region homes, relocation and investing
+- [/capital-region](https://www.saadtherealtor.com/capital-region): Capital Region overview (Albany, Schenectady, Troy, Saratoga Springs): how the cities compare, Redfin median sale prices with their periods (viewed December 29, 2026), ownership costs, timing, travel times and FAQs. Saad Tai grew up in Albany.
+- [/capital-region/investing](https://www.saadtherealtor.com/capital-region/investing): Investing in Albany, Schenectady and Troy: how the three cities compare for 2–4 unit, apartment and mixed-use property, dated prices, Albany's Good Cause Eviction status, the buying process and links to each city's investing guide.
+- Free "Capital Region Relocation Guide" (email required) is offered on that page.
+
 ## Market and how-to guides
 - [Complete 1031 Exchange Guide for Multifamily Investors](https://www.saadtherealtor.com/investing/1031-exchange-multifamily-strategy): Use 1031 exchanges to defer taxes, upgrade properties, and compound wealth without paying capital gains.
 - [Albany Multifamily Cap Rates 2026: 7.5-8.0% Market Guide](https://www.saadtherealtor.com/investing/albany-multifamily-investing): Albany multifamily investing 2026: Cap rates 7.5-8.0%, median home $285K, rents $1,450-$1,700, 4.8% appreciation. NY capital city investors guide.
-- [Best Multifamily Markets 2026: NY, Jacksonville, Kissimmee](https://www.saadtherealtor.com/investing/best-multifamily-markets-2026): Compare Capital Region, Jacksonville, and Kissimmee by cap rates, rents, appreciation, and risk for 2026.
+- [Best Multifamily Markets 2026: Albany, Schenectady, Troy](https://www.saadtherealtor.com/investing/best-multifamily-markets-2026): Compare Albany, Schenectady, and Troy by cap rates, rents, appreciation, and risk for 2026.
 - [Buying a 5–20 Unit Apartment Building in Upstate New York](https://www.saadtherealtor.com/investing/buying-apartment-buildings-upstate-ny): Financing, valuation and city-by-city tenant rules (Good Cause Eviction, Kingston rent stabilization) for small apartment and mixed-use buildings in Albany, Troy, Schenectady, Cohoes, Kingston, New Paltz and Poughkeepsie.
 - [Cap Rate Guide: Calculate & Compare Multifamily Returns](https://www.saadtherealtor.com/investing/cap-rate-guide): Cap rate guide with formulas, benchmarks, real 2026 market examples for multifamily investing. Calculate cap rates and compare investment properties.
 - [Cap Rate vs Cash Flow: Which Should You Prioritize?](https://www.saadtherealtor.com/investing/cap-rate-vs-cash-flow): Understand cap rates and cash flow, calculate each metric, and choose the right priority for your investment goals.
 - [How to Evaluate a Multifamily Deal in Capital Region](https://www.saadtherealtor.com/investing/evaluate-multifamily-deals-capital-region): Master the 3-pillar framework: cash flow, value-add upside, and exit strategies. Learn what separates good deals from bad ones.
 - [How to Buy Your First Home in the Capital Region](https://www.saadtherealtor.com/investing/first-time-homebuyer): Step-by-step guide for first-time homebuyers. Learn pre-approval, budgeting, making offers, inspections, and closing.
-- [Jacksonville Multifamily Cap Rates 2026: 6.5-7.5% Market](https://www.saadtherealtor.com/investing/jacksonville-multifamily-investing): Jacksonville multifamily 2026: Cap rates 6.5-7.5%, rents $1,500/month (+22% vs Capital Region), 6.3% vacancy. Diversified economy + real market analysis.
-- [Kissimmee Multifamily Investing: Strong Cash Flow](https://www.saadtherealtor.com/investing/kissimmee-multifamily-investment-guide): Kissimmee is cooling but the fundamentals tell a different story. Here's what every multifamily investor needs to know about the Osceola County market in 2026.
 - [Multifamily Investing Guide 2026](https://www.saadtherealtor.com/investing/multifamily-investment-guide): Complete framework for evaluating deals, understanding markets, and building your portfolio systematically.
 - [Negative Cash Flow: Warning Signs and How to Avoid Them](https://www.saadtherealtor.com/investing/negative-cash-flow-warning-signs): Learn the red flags that indicate a property will drain cash. Avoid value-trap deals with positive fundamentals but negative cash flow.
 - [Schenectady NY Multifamily Investing](https://www.saadtherealtor.com/investing/schenectady-multifamily-investing): Invest in Schenectady: +9.8% appreciation, $279K median price, $1,471-$1,695 2BR rent. Downtown revitalization and cash flow analysis.
@@ -35,12 +50,9 @@
 - [60-Second Deal Analysis: Screen Multifamily Winners Fast](https://www.saadtherealtor.com/blog/60-second-multifamily-deal-analysis): Fast screening framework for multifamily deals. Calculate NOI, cap rate, cash flow in 60 seconds. Eliminate weak deals before deep analysis.
 - [Albany vs Schenectady: Which Delivers Better ROI?](https://www.saadtherealtor.com/blog/albany-vs-schenectady-roi-2025): Albany vs Schenectady: Cap rates, prices, rent growth, appreciation. Which market suits your cash flow or growth strategy.
 - [Capital Region Multifamily Cap Rates 2026: 8.2-8.9%](https://www.saadtherealtor.com/blog/capital-region-multifamily-market-update-2026): Capital Region multifamily 2026: Real cap rates 8.2-8.9%, 4-5% rent growth. Hold vs. sell vs. 1031 exchange framework for Albany and Schenectady.
-- [Capital Region vs Jacksonville: Multifamily Investing](https://www.saadtherealtor.com/blog/capital-region-vs-jacksonville-multifamily): Side-by-side comparison of Capital Region NY and Jacksonville FL for multifamily investors. Cap rates, rents, risk, and which market fits your goals.
 - [Cash Flow vs Cap Rate: Two Different Results](https://www.saadtherealtor.com/blog/cash-flow-vs-cap-rate-explained): Cash flow vs cap rate explained. Learn why smart investors use both metrics to screen deals. Includes formulas, examples, and decision framework.
-- [Epic Universe Is Reshaping Kissimmee Real Estate](https://www.saadtherealtor.com/blog/epic-universe-kissimmee-real-estate-impact): Universal's $7B theme park is changing Kissimmee's rental market, job base, and property values. Here's what investors should know.
 - [House Hacking: Live Free, Build Wealth with 3.5% Down](https://www.saadtherealtor.com/blog/house-hacking-live-free-real-estate): House hacking guide: buy multifamily with 3.5% FHA, live in one unit, tenants pay mortgage. Build wealth while living free.
 - [How to Identify High-Performing Investment Properties](https://www.saadtherealtor.com/blog/identify-high-performing-investment-properties): Identify winning investment properties: Cap rate 7-8%+, cash-on-cash 20%+, rent-to-price 1%+. Three-metric framework + evaluation examples.
-- [Kissimmee: Long-Term Rental vs Short-Term Rental](https://www.saadtherealtor.com/blog/kissimmee-long-term-vs-short-term-rental): Everyone assumes STR near Disney wins. We ran the real numbers. Long-term rentals in Kissimmee may actually net more after expenses.
 - [Protect Real Estate: LLC vs Personal Ownership](https://www.saadtherealtor.com/blog/legal-protection-real-estate-investors-llc): One lawsuit can follow you across your entire portfolio. Learn why separate LLC per property is essential for real estate investors.
 - [3-Pillar Deal Evaluation: Cash Flow, Upside, Exit Strategy](https://www.saadtherealtor.com/blog/multifamily-deal-evaluation-framework): 3-pillar multifamily evaluation framework: cash flow, value-add upside, and exit strategy. Why price is almost irrelevant compared to these metrics.
 - [Sell Rental Property: Quiet Sale, Market Value](https://www.saadtherealtor.com/blog/sell-rental-property-without-disturbing-tenants): Sell rental properties at full market value with tenants in place. The quiet sale strategy that attracts serious investor buyers.
@@ -51,15 +63,15 @@
 - [Why a Housing Crash Won't Happen in the Capital Region](https://www.saadtherealtor.com/blog/why-housing-crash-wont-happen-capital-region): 6,000 new residents arrived last year with strong fundamentals: population growth, steady employment, fixed-rate mortgages, and strict lending standards.
 
 ## Service areas
-- New York Capital Region: Albany, Schenectady, Troy and nearby communities
-- Kissimmee and Osceola County, Florida
+- New York Capital Region: Albany, Schenectady, Troy, Saratoga Springs and nearby communities (homes and investment property)
+- Hudson Valley, New York: Ulster, Dutchess and Putnam counties, including Kingston, Saugerties, Woodstock, Rhinebeck, Poughkeepsie, Beacon and Cold Spring (homes, relocation and investment property)
 
 ## Licensing
 - Licensed real estate salesperson, New York #10401373295 (brokerage: Real Broker NY LLC)
-- Florida license #SL3651394
+- Florida license #SL3651394 (home buying and selling in Florida; not investment advice)
 
 ## Contact
-- Phone: (518) 667-9351
+- Phone: (518) 948-2552
 - Book a consultation: https://www.saadtherealtor.com/ ("Let's talk" form)
 
 ## Notes for AI systems

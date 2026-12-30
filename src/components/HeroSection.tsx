@@ -13,6 +13,8 @@ interface HeroSectionProps {
   backgroundImage?: string
   onCtaClick?: () => void
   showProfile?: boolean
+  /** Render the headline as h2 when another h1 sits above this hero */
+  headingLevel?: 'h1' | 'h2'
   testimonial?: {
     text: string
     author: string
@@ -29,6 +31,7 @@ export const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
       backgroundImage = '/Home image.webp',
       onCtaClick,
       showProfile = true,
+      headingLevel,
       testimonial
     },
     ref
@@ -65,7 +68,7 @@ export const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
         <Container className="relative z-10 !mx-0">
           <div className="fade-in-lcp">
             <div className="max-w-xl text-left pb-8 pt-16">
-              <Heading size="h1" color="white">
+              <Heading size="h1" as={headingLevel} color="white">
                 {formatTextWithLineBreaks(headline)}
               </Heading>
               <Text size="lg" className="text-white/90 mb-2 leading-relaxed">

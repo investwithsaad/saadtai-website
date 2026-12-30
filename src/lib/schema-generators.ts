@@ -46,9 +46,7 @@ export const getOrganizationSchema = (config?: {
     "Albany",
     "Schenectady",
     "Troy",
-    "Florida",
-    "Kissimmee",
-    "Osceola County"
+    "Hudson Valley"
   ],
   "founder": {
     "@type": "Person",
@@ -106,6 +104,78 @@ export const getOrganizationSchema = (config?: {
     }
   })
 })
+
+/**
+ * Site-wide identity: one Person (Saad Tai) and one RealEstateAgent business
+ * covering both business lines, linked by @id so every page can reference
+ * them. Only verified facts: name, license, brokerage, phone, profiles.
+ * No rating is included (Google ignores self-published review markup).
+ */
+export const getIdentitySchemas = () => [
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": `${BASE_URL}/#person`,
+    "name": "Saad Tai",
+    "jobTitle": "Licensed Real Estate Salesperson",
+    "url": `${BASE_URL}/about`,
+    "image": `${BASE_URL}/saad.png`,
+    "telephone": companyInfo.contact.phone,
+    "worksFor": { "@type": "RealEstateAgent", "name": "Real Broker NY LLC" },
+    "hasCredential": [
+      { "@type": "EducationalOccupationalCredential", "credentialCategory": "license", "name": "New York Real Estate Salesperson License", "identifier": "10401373295", "recognizedBy": { "@type": "GovernmentOrganization", "name": "New York Department of State" } },
+      { "@type": "EducationalOccupationalCredential", "credentialCategory": "license", "name": "Florida Real Estate License", "identifier": "SL3651394" }
+    ],
+    "knowsAbout": [
+      "Hudson Valley real estate",
+      "Relocating from New York City to the Hudson Valley",
+      "Second and weekend homes",
+      "Kingston, NY",
+      "Small multifamily investing",
+      "Capital Region multifamily",
+      "Cap rate and cash flow analysis",
+      "1031 exchanges"
+    ],
+    "sameAs": [
+      "https://www.instagram.com/saadtherealtor/",
+      "https://www.facebook.com/profile.php?id=61577367974508",
+      "https://www.linkedin.com/in/saad-haroon-tai/"
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "RealEstateAgent",
+    "@id": `${BASE_URL}/#business`,
+    "name": "Saad Tai, Real Broker NY LLC",
+    "alternateName": ["Saad The Realtor", "Invest with Saad"],
+    "url": `${BASE_URL}/`,
+    "logo": `${BASE_URL}/logo.png`,
+    "image": `${BASE_URL}/saad.png`,
+    "telephone": companyInfo.contact.phone,
+    "founder": { "@id": `${BASE_URL}/#person` },
+    "employee": { "@id": `${BASE_URL}/#person` },
+    "parentOrganization": { "@type": "RealEstateAgent", "name": "Real Broker NY LLC" },
+    "areaServed": [
+      { "@type": "AdministrativeArea", "name": "Ulster County, New York" },
+      { "@type": "AdministrativeArea", "name": "Dutchess County, New York" },
+      { "@type": "AdministrativeArea", "name": "Putnam County, New York" },
+      { "@type": "City", "name": "Kingston, New York" },
+      { "@type": "City", "name": "Albany, New York" },
+      { "@type": "City", "name": "Schenectady, New York" },
+      { "@type": "City", "name": "Troy, New York" }
+    ],
+    "makesOffer": [
+      { "@type": "Offer", "name": "Hudson Valley home buying and relocation", "url": `${BASE_URL}/hudson-valley` },
+      { "@type": "Offer", "name": "Home selling", "url": `${BASE_URL}/selling` },
+      { "@type": "Offer", "name": "Home buying and selling in Florida (Florida license #SL3651394)", "areaServed": { "@type": "State", "name": "Florida" } },
+      { "@type": "Offer", "name": "Multifamily investment guidance", "url": `${BASE_URL}/investing` }
+    ],
+    "sameAs": [
+      "https://www.instagram.com/saadtherealtor/",
+      "https://www.facebook.com/profile.php?id=61577367974508"
+    ]
+  }
+]
 
 // ============================================================================
 // ARTICLE/BLOG POST SCHEMA
@@ -267,8 +337,10 @@ export const getWebsiteSchema = () => ({
   "@type": "WebSite",
   "@id": `${BASE_URL}/#website`,
   "url": `${BASE_URL}/`,
-  "name": "Invest with Saad - Multifamily Investment Advisor",
-  "description": "Strategic multifamily investment guidance in Albany, NY and Kissimmee, FL"
+  "name": "Saad Tai Real Estate",
+  "alternateName": ["Saad The Realtor", "Invest with Saad"],
+  "description": "Hudson Valley homes and relocation from NYC, plus small multifamily investing in upstate New York, with Saad Tai of Real Broker NY LLC.",
+  "publisher": { "@id": `${BASE_URL}/#person` }
 })
 
 // ============================================================================

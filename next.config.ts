@@ -88,6 +88,11 @@ const nextConfig: NextConfig = {
           
         ],
       },
+      // The guide PDF is for people who asked for it: keep it out of search results
+      {
+        source: '/guides/:file*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+      },
       // Static asset caching
       {
         source: '/:all*(svg|jpg|jpeg|png|webp|avif|gif|ico)',
@@ -120,11 +125,46 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      // Old Hudson Valley guide link sent in Instagram DMs (Sep-Oct 2026)
+      // Old Hudson Valley guide link sent in Instagram DMs (Sep-Oct 2026).
+      // Now goes to the on-site guide page, where the guide PDF is given after
+      // the visitor's name and email are accepted. Query strings (utm_*) carry over.
+      // Florida investing content removed Dec 2026 (Saad now invests and advises in NY only)
+      {
+        source: "/investing/jacksonville-multifamily-investing",
+        destination: "/investing/best-multifamily-markets-2026",
+        permanent: true,
+      },
+      {
+        source: "/investing/kissimmee-multifamily-investment-guide",
+        destination: "/investing/best-multifamily-markets-2026",
+        permanent: true,
+      },
+      {
+        source: "/blog/capital-region-vs-jacksonville-multifamily",
+        destination: "/investing/best-multifamily-markets-2026",
+        permanent: true,
+      },
+      {
+        source: "/blog/epic-universe-kissimmee-real-estate-impact",
+        destination: "/blog",
+        permanent: true,
+      },
+      {
+        source: "/blog/kissimmee-long-term-vs-short-term-rental",
+        destination: "/blog",
+        permanent: true,
+      },
       {
         source: "/hv-guide",
-        destination: "https://realsaadtai.com/",
+        destination: "/hudson-valley/relocation-guide",
+        // Temporary until the live site is verified; switch to permanent after launch
         permanent: false,
+      },
+      // Short URL from the site architecture; /selling stays canonical (indexed)
+      {
+        source: "/sell",
+        destination: "/selling",
+        permanent: true,
       },
       // WordPress legacy redirects
       {
@@ -184,10 +224,10 @@ const nextConfig: NextConfig = {
         destination: "/listings",
         permanent: true,
       },
-      // Point straight at the final URL (/contact-us itself redirects to /), avoiding a two-hop chain
+      // Point straight at the final URL, avoiding a two-hop chain through /contact-us
       {
         source: "/property-inquiry-form",
-        destination: "/",
+        destination: "/contact",
         permanent: true,
       },
       {
@@ -253,7 +293,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/contact-us",
-        destination: "/",
+        destination: "/contact",
         permanent: true,
       },
       {

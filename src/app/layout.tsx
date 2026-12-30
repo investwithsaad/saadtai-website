@@ -3,7 +3,7 @@ import Script from "next/script"
 import { headers } from 'next/headers'
 import { LayoutContent } from "@/app/layout-content"
 import { SchemaRenderer } from "@/components/SchemaRenderer"
-import { getOrganizationSchema, getWebsiteSchema } from "@/lib/schema-generators"
+import { getIdentitySchemas, getWebsiteSchema } from "@/lib/schema-generators"
 import { BASE_URL } from "@/lib/metadata-factory"
 import { CookieConsentBanner } from "@/components/CookieConsent"
 import { TrackingScripts } from "@/components/TrackingScripts"
@@ -29,14 +29,14 @@ const lora = Lora({
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: "Clarity for Buy, Sell, Hold Decisions | Saad Tai",
-  description: "I help multifamily investors think through buy, sell, and hold decisions. Off-market deals, rigorous analysis, and execution. Albany, NY & Kissimmee, FL.",
-  keywords: "multifamily investing, cap rates, off-market deals, investment property analysis, 1031 exchange, investor real estate advisor, Albany NY, Schenectady NY, Kissimmee FL, Capital Region, small multifamily, portfolio strategy, cash flow analysis",
+  description: "I help multifamily investors think through buy, sell, and hold decisions. Off-market deals, rigorous analysis, and execution. the Capital Region and Hudson Valley, NY.",
+  keywords: "multifamily investing, cap rates, off-market deals, investment property analysis, 1031 exchange, investor real estate advisor, Albany NY, Schenectady NY, Hudson Valley NY, Capital Region, small multifamily, portfolio strategy, cash flow analysis",
   alternates: {
     canonical: `${BASE_URL}/`,
   },
   openGraph: {
-    title: "Multifamily Investment Advisor | Saad Tai | Albany & Kissimmee",
-    description: "Strategic multifamily investment guidance in Albany, NY and Kissimmee, FL. Scale smarter, exit cleaner, maximize earnings.",
+    title: "Multifamily Investment Advisor | Saad Tai | Albany & Hudson Valley",
+    description: "Strategic multifamily investment guidance in the Capital Region and Hudson Valley, NY. Scale smarter, exit cleaner, maximize earnings.",
     url: `${BASE_URL}/`,
     siteName: "Invest with Saad",
     type: "website",
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Multifamily Investment Advisor | Saad Tai",
-    description: "Scale smarter. Exit cleaner. Strategic multifamily investment guidance in Albany, NY and Kissimmee, FL.",
+    description: "Scale smarter. Exit cleaner. Strategic multifamily investment guidance in the Capital Region and Hudson Valley, NY.",
   },
   robots: "index, follow",
   icons: {
@@ -96,7 +96,7 @@ export default async function RootLayout({
       <head>
 
         {/* Schema Markup */}
-        <SchemaRenderer schema={getOrganizationSchema()} nonce={nonce} />
+        <SchemaRenderer schemas={getIdentitySchemas()} nonce={nonce} />
         <SchemaRenderer schema={getWebsiteSchema()} nonce={nonce} />
 
         {/* Google Consent Mode v2 - must be set before gtag loads */}
